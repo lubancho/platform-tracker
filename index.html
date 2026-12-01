@@ -120,7 +120,7 @@ button.stat.on{border-color:var(--c);box-shadow:0 0 0 3px var(--c) inset,0 8px 2
 
 /* трекер-таблица */
 .tbl{background:#fff;border-radius:18px;border:1.5px solid var(--bd);overflow-x:auto}
-.tbl table{width:100%;border-collapse:collapse;min-width:720px}
+.tbl table{width:100%;border-collapse:collapse;min-width:620px}
 .tbl th{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 14px;border-bottom:2px solid var(--bd);background:#F7FAFF}
 .tbl td{padding:12px 14px;border-bottom:1px solid #EDF1F9;vertical-align:middle}
 .tbl tr:last-child td{border-bottom:none}
@@ -192,16 +192,16 @@ button.stat.on{border-color:var(--c);box-shadow:0 0 0 3px var(--c) inset,0 8px 2
 .sprints .rs::before{content:"Результат: ";color:var(--muted)}
 @media (max-width:1000px){.stages{grid-template-columns:1fr 1fr}.lines,.flow{grid-template-columns:1fr 1fr}}
 @media (max-width:820px){.stages,.lines,.flow,.rules{grid-template-columns:1fr}.sprints li{grid-template-columns:1fr;gap:6px}.route b{font-size:11px}.route span{display:none}}
-@media print{#v-method{break-before:page}}
+@media print{#v-month{break-before:page}}
 </style>
 </head>
 <body>
 <div class="app">
 <aside>
-  <div class="brand"><div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><div class="t">Образовательная платформа</div><div class="k">Трекер и план работы</div></div></div>
+  <div class="brand"><div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><div class="t">Образовательная платформа</div><div class="k">Трекер движения</div></div></div>
   <button class="nav" data-v="tracker"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>Трекер</button>
   <button class="nav" data-v="week"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>План недели</button>
-  <button class="nav" data-v="method"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2z"/><path d="M20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/></svg></span>Методика</button>
+  <button class="nav" data-v="month"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg></span>План на месяц</button>
   <div class="foot"><b>Обновлено 01.12.2026</b><span>Неделя 30 ноября – 4 декабря</span></div>
 </aside>
 
@@ -229,17 +229,17 @@ button.stat.on{border-color:var(--c);box-shadow:0 0 0 3px var(--c) inset,0 8px 2
   <div class="tbl-h" id="tasks"><h2 class="sec" id="tasks-title">Все задачи недели</h2><button class="showall" id="showall" hidden>Показать все задачи</button></div>
   <div class="tbl">
     <table>
-      <thead><tr><th></th><th>Задача</th><th>Срок</th><th>Статус</th><th>Материал</th></tr></thead>
+      <thead><tr><th></th><th>Задача</th><th>Срок</th><th>Статус</th></tr></thead>
       <tbody>
-<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Концепция продукта</b><span>Миссия, ценности, для кого продукт, варианты позиционирования</span></td><td class="c-date">30 ноября</td><td><span class="pill ok">Готово</span></td><td class="c-mat"><a class="open" href="https://docs.google.com/document/d/1B9Htv8LYceNQjsLN6JbVn-VLNvDTSh4c/edit?usp=sharing&amp;ouid=113003761748110813529&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Открыть ↗</a></td></tr>
-<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Черновик брендбука</b><span>3 варианта названия и логотипа, цвета, шрифты, 5 персонажей</span></td><td class="c-date">30 ноября</td><td><span class="pill ok">Готово</span></td><td class="c-mat"><a class="open" href="https://docs.google.com/document/d/1KlbKZbyPa51xxW6bfIzOvz133eCewwgP/edit?usp=sharing&amp;ouid=113003761748110813529&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Открыть ↗</a></td></tr>
-<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Разбор Котеича, Разумейкина и Читаний</b><span>Как учат читать, типы заданий, кабинет родителя, плюсы и минусы, что берём себе</span></td><td class="c-date">1 декабря</td><td><span class="pill ok">Готово</span></td><td class="c-mat"><a class="open" href="https://claude.ai/artifact/UBMnAUFhx1xZbZUxVEciwy" target="_blank" rel="noopener">Открыть ↗</a></td></tr>
-<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Отбор основных конкурентов</b><span>Из 19 игроков оставила 4 и разобрала по шести признакам: 5–7 лет, приложение или сайт, методика, комплексность по ФГОС ДО, работа с родителем, длительность обучения</span></td><td class="c-date">1 декабря</td><td><span class="pill ok">Готово</span></td><td class="c-mat"><a class="open" href="https://claude.ai/artifact/UBMnAUFhx1xZbZUxVEciwy" target="_blank" rel="noopener">Открыть ↗</a></td></tr>
-<tr class="r-wn"><td class="c-mk"><span class="mk wn">!</span></td><td><b>Разбор IQsha</b><span>Записать экран в разделе 5–6 лет и разобрать по тем же шести признакам</span></td><td class="c-date">2 декабря</td><td><span class="pill wn">До 2 декабря</span></td><td class="c-mat"><span class="dash">—</span></td></tr>
-<tr class="r-wn"><td class="c-mk"><span class="mk wn">!</span></td><td><b>Отзывы родителей</b><span>По 4 конкурентам: что нравится, на что жалуются, чего не хватает</span></td><td class="c-date">2 декабря</td><td><span class="pill wn">До 2 декабря</span></td><td class="c-mat"><span class="dash">—</span></td></tr>
-<tr class="r-wn"><td class="c-mk"><span class="mk wn">!</span></td><td><b>Итог по конкурентам</b><span>Одна таблица 4 конкурентов по шести признакам и выводы: что полезно взять в свою методику</span></td><td class="c-date">2 декабря</td><td><span class="pill wn">До 2 декабря</span></td><td class="c-mat"><span class="dash">—</span></td></tr>
-<tr class="r-no"><td class="c-mk"><span class="mk no">·</span></td><td><b>Методика, спринт 1: подход и правила</b><span>Выбрать способ обучения чтению, сверить с ФГОС ДО, записать правила методики, посмотреть продукты компании</span></td><td class="c-date">3 декабря</td><td><span class="pill no">Запланировано</span></td><td class="c-mat"><span class="dash">—</span></td></tr>
-<tr class="r-no"><td class="c-mk"><span class="mk no">·</span></td><td><b>Методика, спринт 1: навыки и ступени</b><span>Что ребёнок умеет к 7 годам и черновик 6 ступеней программы</span></td><td class="c-date">4 декабря</td><td><span class="pill no">Запланировано</span></td><td class="c-mat"><span class="dash">—</span></td></tr>
+<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Концепция продукта</b><span>Миссия, ценности, для кого продукт, варианты позиционирования</span></td><td class="c-date">30 ноября</td><td><span class="pill ok">Готово</span></td></tr>
+<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Черновик брендбука</b><span>3 варианта названия и логотипа, цвета, шрифты, 5 персонажей</span></td><td class="c-date">30 ноября</td><td><span class="pill ok">Готово</span></td></tr>
+<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Разбор Котеича, Разумейкина и Читаний</b><span>Как учат читать, типы заданий, кабинет родителя, плюсы и минусы, что берём себе</span></td><td class="c-date">1 декабря</td><td><span class="pill ok">Готово</span></td></tr>
+<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Отбор основных конкурентов</b><span>Из 19 игроков оставила 4 и разобрала по шести признакам: 5–7 лет, приложение или сайт, методика, комплексность по ФГОС ДО, работа с родителем, длительность обучения</span></td><td class="c-date">1 декабря</td><td><span class="pill ok">Готово</span></td></tr>
+<tr class="r-wn"><td class="c-mk"><span class="mk wn">!</span></td><td><b>Разбор IQsha</b><span>Записать экран в разделе 5–6 лет и разобрать по тем же шести признакам</span></td><td class="c-date">2 декабря</td><td><span class="pill wn">До 2 декабря</span></td></tr>
+<tr class="r-wn"><td class="c-mk"><span class="mk wn">!</span></td><td><b>Отзывы родителей</b><span>По 4 конкурентам: что нравится, на что жалуются, чего не хватает</span></td><td class="c-date">2 декабря</td><td><span class="pill wn">До 2 декабря</span></td></tr>
+<tr class="r-wn"><td class="c-mk"><span class="mk wn">!</span></td><td><b>Итог по конкурентам</b><span>Одна таблица 4 конкурентов по шести признакам и выводы: что полезно взять в свою методику</span></td><td class="c-date">2 декабря</td><td><span class="pill wn">До 2 декабря</span></td></tr>
+<tr class="r-no"><td class="c-mk"><span class="mk no">·</span></td><td><b>Методика, спринт 1: подход и правила</b><span>Выбрать способ обучения чтению, сверить с ФГОС ДО, записать правила методики, посмотреть продукты компании</span></td><td class="c-date">3 декабря</td><td><span class="pill no">Запланировано</span></td></tr>
+<tr class="r-no"><td class="c-mk"><span class="mk no">·</span></td><td><b>Методика, спринт 1: навыки и ступени</b><span>Что ребёнок умеет к 7 годам и черновик 6 ступеней программы</span></td><td class="c-date">4 декабря</td><td><span class="pill no">Запланировано</span></td></tr>
       </tbody>
     </table>
   </div>
@@ -302,78 +302,31 @@ button.stat.on{border-color:var(--c);box-shadow:0 0 0 3px var(--c) inset,0 8px 2
     </ul>
     <div class="res"><small>Результат</small><p>Основа методики: подход, правила, навыки к школе и черновик программы с 5 до 7 лет</p></div>
   </div>
-  <div class="next"><button class="btn ghost" data-v="tracker">← Трекер</button><button class="btn" data-v="method">Методика →</button></div>
+  <div class="next"><button class="btn ghost" data-v="tracker">← Трекер</button><button class="btn" data-v="month">План на месяц →</button></div>
 </section>
 
-<!-- МЕТОДИКА -->
-<section class="view" id="v-method">
-  <div class="eyebrow">Черновик · с 3 декабря в работе</div>
-  <h1>Методика <em>обучения чтению</em></h1>
+<!-- ПЛАН НА МЕСЯЦ -->
+<section class="view" id="v-month">
+  <div class="eyebrow">30 ноября – 30 декабря 2026</div>
+  <h1>План <em>на месяц</em></h1>
   <div class="rule"></div>
-  <p class="lead">Ребёнок занимается на платформе долго — с 5 лет и до школы — и растёт вместе с ней: от звуков до чтения коротких историй с пониманием. Каждый день — один урок на 5–8 минут. Родитель видит каждый шаг и занимается вместе с ребёнком.</p>
-  <div class="goal" style="margin-top:14px"><span>Основа</span><p><b>ФГОС ДО</b> и <b>Федеральная образовательная программа ДО</b>. По стандарту речевое развитие включает звуковой анализ слова как подготовку к обучению грамоте — с него и начинается путь. Чтение — первое направление; остальные направления платформы строим по той же схеме.</p></div>
 
-  <h2 class="sec">Путь с 5 до 7 лет: 6 ступеней</h2>
-  <div class="route" role="img" aria-label="6 ступеней с 5 до 7 лет">
-    <div style="--w:3;--c:#18A898"><b>1. Слышу звуки</b><span>3 мес</span></div>
-    <div style="--w:4;--c:#38A868"><b>2. Звук и буква</b><span>4 мес</span></div>
-    <div style="--w:4;--c:#0868F8"><b>3. Читаю слоги</b><span>4 мес</span></div>
-    <div style="--w:4;--c:#7848D8"><b>4. Читаю слова</b><span>4 мес</span></div>
-    <div style="--w:4;--c:#C0459A"><b>5. Читаю фразы</b><span>4 мес</span></div>
-    <div style="--w:5;--c:#F87818"><b>6. Читаю истории</b><span>5 мес</span></div>
-  </div>
-  <div class="route-ax"><span>5 лет</span><span>6 лет</span><span>7 лет · 1 класс</span></div>
+  <div class="goal"><span>Цель месяца</span><p>Закрыть анализ конкурентов и собрать <b>методику обучения чтению</b>: программу с 5 до 7 лет, урок и задания, работу с родителем, проверки.</p></div>
 
-  <div class="stages">
-    <div class="stage" style="--c:#18A898"><span class="n">Ступень 1 · 3 месяца</span><h3>Слышу звуки</h3><span class="t">Букв ещё нет</span><p>Ребёнок учится слышать звуки в словах: с какого звука начинается слово, есть ли звук в слове, чем похожие звуки отличаются (С и Ш).</p><div class="end"><b>В конце:</b> называет первый и последний звук в коротком слове.</div></div>
-    <div class="stage" style="--c:#38A868"><span class="n">Ступень 2 · 4 месяца</span><h3>Звук и буква</h3><span class="t">1–2 буквы в неделю</span><p>Сначала гласные А, О, У, Ы, И и простые согласные М, Н, Л, С. Ребёнок находит букву среди других, обводит пальцем, ищет её в словах.</p><div class="end"><b>В конце:</b> знает около 20 букв и их звуки.</div></div>
-    <div class="stage" style="--c:#0868F8"><span class="n">Ступень 3 · 4 месяца</span><h3>Читаю слоги</h3><span class="t">Звуки сливаются в слог</span><p>Сначала МА, НО, ЛУ, потом АМ, ОН. Буква «едет» к букве по дорожке — так видно, как два звука становятся слогом. Доучиваем остальные буквы.</p><div class="end"><b>В конце:</b> знает все 33 буквы и читает простые слоги.</div></div>
-    <div class="stage" style="--c:#7848D8"><span class="n">Ступень 4 · 4 месяца</span><h3>Читаю слова</h3><span class="t">Прочитал — понял</span><p>Слова из двух слогов (МА-МА, ЛУ-НА), потом КОТ, ДОМ, потом СТОЛ, КРОТ. Прочитал слово — нашёл картинку. Так ребёнок сразу понимает смысл.</p><div class="end"><b>В конце:</b> читает короткие слова и понимает, что прочитал.</div></div>
-    <div class="stage" style="--c:#C0459A"><span class="n">Ступень 5 · 4 месяца</span><h3>Читаю фразы</h3><span class="t">Чтение вслух</span><p>Фразы и предложения из 2–4 слов. После чтения — вопрос: кто? что сделал? Ребёнок читает вслух, платформа слушает и подсказывает.</p><div class="end"><b>В конце:</b> читает предложение и отвечает на вопрос по нему.</div></div>
-    <div class="stage" style="--c:#F87818"><span class="n">Ступень 6 · 5 месяцев</span><h3>Читаю истории</h3><span class="t">Готов к школе</span><p>Мини-истории из 3–6 предложений про наших героев, сюжет продолжается от урока к уроку. Пересказ, вопросы, чтение вместе с родителем.</p><div class="end"><b>В конце:</b> читает короткий текст, понимает и пересказывает его.</div></div>
-  </div>
-  <p class="lead" style="margin-top:14px;font-size:14.5px">Сроки ступеней — ориентир: каждый идёт в своём темпе. Ребёнок начинает со своей ступени: в начале — игра-проверка. Кто пришёл в 6 лет и уже знает буквы, начинает сразу с 3-й ступени.</p>
-
-  <h2 class="sec">Что есть в каждой ступени</h2>
-  <div class="lines">
-    <div style="--c:#18A898"><b>Слух</b><span>Слышит звуки в словах и различает их</span></div>
-    <div style="--c:#38A868"><b>Буквы и рука</b><span>Узнаёт букву, обводит, пишет печатными</span></div>
-    <div style="--c:#7848D8"><b>Смысл</b><span>Каждое прочитанное слово связано с картинкой или историей</span></div>
-    <div style="--c:#0868F8"><b>Речь</b><span>Говорит и читает вслух, а не только нажимает</span></div>
-    <div style="--c:#F87818"><b>Родитель</b><span>Отчёт после урока и одно задание на день</span></div>
+  <div class="prog">
+    <div class="prog-h">Движение по месяцу<span>идёт неделя 1 из 5</span></div>
+    <div class="bar" role="img" aria-label="Идёт первая неделя из пяти"><i style="width:12%;background:var(--green)"></i><i style="width:8%;background:#E0A21A"></i></div>
   </div>
 
-  <h2 class="sec">Как устроен урок: 5–8 минут</h2>
-  <div class="flow">
-    <div><em>1 мин</em><b>Разминка</b><span>Повтор того, что было вчера</span></div>
-    <div><em>2 мин</em><b>Новое</b><span>Один звук, буква или слог</span></div>
-    <div><em>2–3 мин</em><b>Практика</b><span>3–4 разных задания на новое</span></div>
-    <div><em>1 мин</em><b>Смысл</b><span>Прочитать и найти картинку или ответить на вопрос</span></div>
-    <div><em>30 сек</em><b>Награда</b><span>Звёзды, герой, задание для родителя</span></div>
-  </div>
-
-  <h2 class="sec">Правила методики</h2>
-  <ul class="rules">
-    <li>Все задания звучат голосом — ребёнку не нужно читать инструкции</li>
-    <li>Учим звуками, а не названиями букв: «М», а не «эм», как в школе</li>
-    <li>Ошибка — не красный крестик, а подсказка и вторая попытка</li>
-    <li>Новое даём, только когда пройденное получается два занятия подряд</li>
-    <li>Пройденное повторяем по расписанию, чтобы не забывалось</li>
-    <li>Один урок в день, 5–6 дней в неделю</li>
-    <li>В конце каждой ступени — короткая проверка и отчёт родителю</li>
-    <li>Родитель — участник: читает вместе, играет в задания дома и на прогулке</li>
-  </ul>
-
-  <h2 class="sec">План разработки по спринтам</h2>
+  <h2 class="sec">По неделям</h2>
   <ol class="sprints">
-    <li class="now"><div class="when"><small>Сейчас</small>до 2 декабря</div><div class="tx"><b>Закрыть конкурентов</b><span>Разбор IQsha, отзывы родителей, итог по 4 конкурентам</span><em class="rs">общая таблица по шести признакам и выводы для методики</em></div></li>
-    <li><div class="when"><small>Спринт 1</small>3–4 декабря</div><div class="tx"><b>Основа методики</b><span>Выбрать способ обучения, сверить с ФГОС ДО и Федеральной программой ДО, записать правила, описать навыки к 7 годам, посмотреть продукты компании</span><em class="rs">правила методики и список навыков к школе</em></div></li>
-    <li><div class="when"><small>Спринт 2</small>7–11 декабря</div><div class="tx"><b>Программа с 5 до 7 лет</b><span>Расписать 6 ступеней по месяцам: порядок букв, слоги, слова, тексты, проверки</span><em class="rs">карта программы по месяцам</em></div></li>
-    <li><div class="when"><small>Спринт 3</small>14–18 декабря</div><div class="tx"><b>Урок и задания</b><span>Шаблон урока, 10–12 типов заданий, подсказки при ошибках, награды</span><em class="rs">шаблон урока и каталог заданий</em></div></li>
-    <li><div class="when"><small>Спринт 4</small>21–25 декабря</div><div class="tx"><b>Родитель</b><span>Отчёт после урока и ступени, советы, задания для дома и прогулки, совместное чтение</span><em class="rs">сценарии для родителя</em></div></li>
-    <li><div class="when"><small>Спринт 5</small>28–30 декабря</div><div class="tx"><b>Проверки</b><span>Игра-проверка на входе и проверка в конце каждой ступени</span><em class="rs">входная проверка и 6 проверок по ступеням</em></div></li>
-    <li><div class="when"><small>Спринт 6</small>11–15 января</div><div class="tx"><b>Пилот</b><span>Собрать 3 урока первой ступени и показать 3–5 детям</span><em class="rs">выводы и правки методики</em></div></li>
+    <li class="now"><div class="when"><small>Неделя 1 · сейчас</small>30 ноя – 4 дек</div><div class="tx"><b>Концепция, конкуренты, основа методики</b><span>Концепция и брендбук готовы. До 2 декабря — закрыть анализ 4 конкурентов. 3–4 декабря — выбрать способ обучения, сверить с ФГОС ДО и Федеральной программой ДО, записать правила, описать навыки к 7 годам</span><em class="rs">анализ конкурентов закрыт, основа методики готова</em></div></li>
+    <li><div class="when"><small>Неделя 2</small>7–11 дек</div><div class="tx"><b>Программа с 5 до 7 лет</b><span>Расписать 6 ступеней по месяцам: порядок букв, слоги, слова, фразы, тексты, проверки</span><em class="rs">карта программы по месяцам</em></div></li>
+    <li><div class="when"><small>Неделя 3</small>14–18 дек</div><div class="tx"><b>Урок и задания</b><span>Шаблон урока на 5–8 минут, 10–12 типов заданий, подсказки при ошибках, награды</span><em class="rs">шаблон урока и каталог заданий</em></div></li>
+    <li><div class="when"><small>Неделя 4</small>21–25 дек</div><div class="tx"><b>Работа с родителем</b><span>Отчёт после урока и ступени, советы, задания для дома и прогулки, совместное чтение</span><em class="rs">сценарии для родителя</em></div></li>
+    <li><div class="when"><small>Неделя 5</small>28–30 дек</div><div class="tx"><b>Проверки и итог месяца</b><span>Игра-проверка на входе и проверка в конце каждой ступени. Собрать методику в один документ</span><em class="rs">методика целиком: программа, урок, родитель, проверки</em></div></li>
   </ol>
+  <div class="res"><small>Дальше</small><p>11–15 января — пилот: 3 урока первой ступени, показать 3–5 детям и поправить методику</p></div>
   <div class="next"><button class="btn ghost" data-v="week">← План недели</button><span></span></div>
 </section>
 
