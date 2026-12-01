@@ -12,7 +12,7 @@
 --bd:#DCE5F7;--bd2:#9DBDFB;--tint:rgba(8,104,248,.08);--ok:#1F7A48;--okbg:#DDF3E6;--wn:#7A4E00;--wnbg:#FFF0C7;
 --font:Manrope,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 *{box-sizing:border-box}
-html,body{overflow-x:hidden}
+html,body{overflow-x:clip}
 body{margin:0;min-height:100vh;color:var(--fg);font:15px/1.6 var(--font);-webkit-font-smoothing:antialiased;
 background:radial-gradient(900px 500px at 95% -10%,rgba(8,104,248,.16),transparent 60%),radial-gradient(700px 500px at 10% 115%,rgba(120,72,216,.12),transparent 60%),linear-gradient(160deg,var(--bg),var(--bg2));background-attachment:fixed}
 svg{stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -66,6 +66,16 @@ h1 em{font-style:normal;color:var(--acc)}
 .stat .l{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .stat .v{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:8px 0 2px}
 .stat .s{font-size:13.5px;color:var(--muted)}
+button.stat{all:unset;box-sizing:border-box;display:block;cursor:pointer;padding:18px 20px;border-radius:18px;background:#fff;border:1.5px solid var(--bd);border-top:4px solid var(--c);transition:.15s}
+button.stat:hover{border-color:var(--c);box-shadow:0 8px 20px rgba(10,63,168,.1);transform:translateY(-1px)}
+button.stat:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.stat.on{border-color:var(--c);box-shadow:0 0 0 3px var(--c) inset,0 8px 20px rgba(10,63,168,.12)}
+.stat .go{display:block;margin-top:10px;font-size:13px;font-weight:800;color:var(--acc)}
+.tbl-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;scroll-margin-top:16px}
+.showall{all:unset;cursor:pointer;font-size:13.5px;font-weight:800;color:var(--acc);padding:6px 12px;border-radius:10px;border:1.5px solid var(--bd2);background:#fff}
+.showall:hover{background:var(--tint)}
+.showall[hidden]{display:none}
+.tbl tr.hide{display:none}
 .prog{margin-top:16px;padding:16px 20px;border-radius:16px;background:#fff;border:1.5px solid var(--bd)}
 .prog-h{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:8px}
 .prog-h span{color:var(--muted);font-weight:600}
@@ -163,22 +173,22 @@ h1 em{font-style:normal;color:var(--acc)}
 
   <h2 class="sec">Итоги на 30.11</h2>
   <div class="stats">
-    <div class="stat" style="--c:var(--green)"><div class="l">Готово</div><div class="v">2</div><div class="s">концепция и брендбук</div></div>
-    <div class="stat" style="--c:#E0A21A"><div class="l">Не начато</div><div class="v">1</div><div class="s">продукты компании: начну 1 декабря</div></div>
-    <div class="stat" style="--c:var(--acc)"><div class="l">Запланировано</div><div class="v">6</div><div class="s">задач на 1–4 декабря</div></div>
+    <button class="stat" data-f="ok" style="--c:var(--green)"><div class="l">Готово</div><div class="v">2</div><div class="s">концепция и брендбук</div><span class="go">Показать задачи →</span></button>
+    <button class="stat" data-f="wn" style="--c:#E0A21A"><div class="l">Не начато</div><div class="v">1</div><div class="s">продукты компании: начну 1 декабря</div><span class="go">Показать задачи →</span></button>
+    <button class="stat" data-f="no" style="--c:var(--acc)"><div class="l">Запланировано</div><div class="v">6</div><div class="s">задач на 1–4 декабря</div><span class="go">Показать задачи →</span></button>
   </div>
   <div class="prog">
     <div class="prog-h">Выполнение недели<span>2 из 9 задач</span></div>
     <div class="bar" role="img" aria-label="Готово 2 задачи из 9"><i style="width:22.2%;background:var(--green)"></i></div>
   </div>
 
-  <h2 class="sec">Все задачи недели</h2>
+  <div class="tbl-h" id="tasks"><h2 class="sec" id="tasks-title">Все задачи недели</h2><button class="showall" id="showall" hidden>Показать все задачи</button></div>
   <div class="tbl">
     <table>
       <thead><tr><th></th><th>Задача</th><th>Срок</th><th>Статус</th><th>Материал</th></tr></thead>
       <tbody>
 <tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Продуктовая концепция и позиционирование</b><span>Миссия, видение, ценности, ЦА, варианты позиционирования</span></td><td class="c-date">30 ноября</td><td><span class="pill ok">Готово</span></td><td class="c-mat"><a class="open" href="https://docs.google.com/document/d/1B9Htv8LYceNQjsLN6JbVn-VLNvDTSh4c/edit?usp=sharing&amp;ouid=113003761748110813529&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Открыть ↗</a></td></tr>
-<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Предварительный брендбук</b><span>2 варианта названий и логотипов, палитра, шрифты, 5 персонажей</span></td><td class="c-date">30 ноября</td><td><span class="pill ok">Готово</span></td><td class="c-mat"><a class="open" href="https://docs.google.com/document/d/1KlbKZbyPa51xxW6bfIzOvz133eCewwgP/edit?usp=sharing&amp;ouid=113003761748110813529&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Открыть ↗</a></td></tr>
+<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Предварительный брендбук</b><span>3 варианта названий и логотипов, палитра, шрифты, 5 персонажей</span></td><td class="c-date">30 ноября</td><td><span class="pill ok">Готово</span></td><td class="c-mat"><a class="open" href="https://docs.google.com/document/d/1KlbKZbyPa51xxW6bfIzOvz133eCewwgP/edit?usp=sharing&amp;ouid=113003761748110813529&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Открыть ↗</a></td></tr>
 <tr class="r-wn"><td class="c-mk"><span class="mk wn">!</span></td><td><b>Изучение продуктов компании</b><span>Скачала 30 ноября; изучение не начато</span></td><td class="c-date">1–3 декабря</td><td><span class="pill wn">Не начато</span></td><td class="c-mat"><span class="dash">—</span></td></tr>
 <tr class="r-no"><td class="c-mk"><span class="mk no">·</span></td><td><b>Котеич и Читания</b><span>2 карточки конкурентов со скриншотами и выводами</span></td><td class="c-date">1 декабря</td><td><span class="pill no">Запланировано</span></td><td class="c-mat"><span class="dash">—</span></td></tr>
 <tr class="r-no"><td class="c-mk"><span class="mk no">·</span></td><td><b>Реестр и шаблон сравнения</b><span>Реестр от 8 внешних продуктов, единый шаблон</span></td><td class="c-date">1 декабря</td><td><span class="pill no">Запланировано</span></td><td class="c-mat"><span class="dash">—</span></td></tr>
@@ -210,7 +220,7 @@ h1 em{font-style:normal;color:var(--acc)}
     <h2 class="sec" style="margin-top:8px">Понедельник, 30 ноября · выполнено</h2>
     <ul class="list">
       <li><span class="mk ok">✓</span><div class="tx"><b>Продуктовая концепция и позиционирование</b><span>Подготовила миссию, видение, ценности, ЦА и варианты позиционирования</span></div><span class="pill ok">Готово</span></li>
-      <li><span class="mk ok">✓</span><div class="tx"><b>Предварительный брендбук</b><span>Подготовила 2 варианта названий и логотипов, палитру, шрифты, персонажей</span></div><span class="pill ok">Готово</span></li>
+      <li><span class="mk ok">✓</span><div class="tx"><b>Предварительный брендбук</b><span>Подготовила 3 варианта названий и логотипов, палитру, шрифты, персонажей</span></div><span class="pill ok">Готово</span></li>
       <li><span class="mk wn">!</span><div class="tx"><b>Продукты компании</b><span>Скачала для анализа, изучение перенесено на вторник</span></div><span class="pill wn">Не начато</span></li>
     </ul>
   </div>
@@ -269,6 +279,16 @@ const days=document.getElementById('days');
 days.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return;
   [...days.children].forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.day').forEach(d=>d.classList.toggle('on',d.id==='d-'+b.dataset.d));});
+const titles={ok:'Выполненные задачи',wn:'Не начатые задачи',no:'Запланированные задачи'};
+const stats=[...document.querySelectorAll('button.stat')], rows=[...document.querySelectorAll('.tbl tbody tr')];
+function filt(f){
+  rows.forEach(r=>r.classList.toggle('hide', !!f && !r.classList.contains('r-'+f)));
+  stats.forEach(b=>b.classList.toggle('on', b.dataset.f===f));
+  document.getElementById('tasks-title').textContent = f ? titles[f]+' · '+rows.filter(r=>r.classList.contains('r-'+f)).length : 'Все задачи недели';
+  document.getElementById('showall').hidden = !f;
+}
+stats.forEach(b=>b.addEventListener('click',()=>{const f=b.classList.contains('on')?null:b.dataset.f; filt(f); if(f) document.getElementById('tasks').scrollIntoView({behavior:'smooth',block:'start'});}));
+document.getElementById('showall').addEventListener('click',()=>filt(null));
 </script>
 </body>
 </html>
