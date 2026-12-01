@@ -2,454 +2,320 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0A3FA8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>00. Трекер и план недели</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F3F7FF;--bg2:#E6EEFF;--side:#0A3FA8;--fg:#101A36;--text:#2A3456;--muted:#4A5578;--dim:#7D88A8;
---acc:#0868F8;--acc2:#7848D8;--teal:#18A898;--green:#38A868;--orange:#F87818;--amber:#E0A21A;
+--acc:#0868F8;--acc2:#7848D8;--teal:#18A898;--green:#38A868;--orange:#F87818;
 --bd:#DCE5F7;--bd2:#9DBDFB;--tint:rgba(8,104,248,.08);--ok:#1F7A48;--okbg:#DDF3E6;--wn:#7A4E00;--wnbg:#FFF0C7;
---font:Manrope,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--top:0px}
+--font:Manrope,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 html,body{overflow-x:hidden}
-body{margin:0;min-height:100vh;color:var(--fg);font:15px/1.55 var(--font);-webkit-font-smoothing:antialiased;
+body{margin:0;min-height:100vh;color:var(--fg);font:15px/1.6 var(--font);-webkit-font-smoothing:antialiased;
 background:radial-gradient(900px 500px at 95% -10%,rgba(8,104,248,.16),transparent 60%),radial-gradient(700px 500px at 10% 115%,rgba(120,72,216,.12),transparent 60%),linear-gradient(160deg,var(--bg),var(--bg2));background-attachment:fixed}
 svg{stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
-button{font:inherit;color:inherit}
-a{color:inherit}
-.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+button{font:inherit}
+.app{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
 
-/* ---------- боковая панель ---------- */
-aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:24px 14px 18px;display:flex;flex-direction:column;gap:2px;background:linear-gradient(180deg,#0A3FA8,#0B2F7E);color:#fff;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
-.brand{display:flex;align-items:center;gap:12px;padding:0 8px 18px}
+/* боковая панель */
+aside{position:sticky;top:0;height:100vh;padding:28px 16px;display:flex;flex-direction:column;gap:4px;background:linear-gradient(180deg,#0A3FA8,#0B2F7E);color:#fff}
+.brand{display:flex;align-items:center;gap:12px;padding:0 10px 28px}
 .logo{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;grid-template-columns:repeat(2,11px);gap:3px;place-content:center;flex:none}
 .logo i{width:11px;height:11px;display:block}
 .logo i:nth-child(1){background:var(--acc);border-radius:6px 6px 2px 6px}
 .logo i:nth-child(2){background:var(--acc2);border-radius:6px 6px 6px 2px}
 .logo i:nth-child(3){background:var(--teal);border-radius:6px 2px 6px 6px}
 .logo i:nth-child(4){background:var(--orange);border-radius:2px 6px 6px 6px}
-.brand .t{font-weight:800;font-size:15.5px;line-height:1.25}
+.brand .t{font-weight:800;font-size:16px;line-height:1.25}
 .brand .k{font-size:12px;color:#C9D8FF}
-.side-h{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9FB8F5;padding:16px 10px 6px}
-.sl{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:10px;cursor:pointer;color:#D6E2FF;font-weight:600;font-size:13.5px;line-height:1.3;border:1px solid transparent;transition:.15s;text-decoration:none}
-.sl:hover{color:#fff;background:rgba(255,255,255,.1)}
-.sl:focus-visible{outline:2px solid #fff;outline-offset:1px}
-.sl.on{background:#fff;color:var(--side);box-shadow:0 6px 16px rgba(0,0,0,.18)}
-.sl .txt{flex:1;min-width:0}
-.sl .sub{display:block;font-size:11.5px;font-weight:600;opacity:.75}
-.sl .dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
-.sl .cnt{font-size:11.5px;font-weight:800;min-width:22px;height:20px;padding:0 6px;border-radius:999px;display:grid;place-items:center;background:rgba(255,255,255,.14)}
-.sl.on .cnt{background:var(--tint)}
-.sl .tag{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:var(--orange);color:#fff;border-radius:6px;padding:2px 6px}
-.sl.task{font-size:13px;font-weight:600;padding:7px 10px}
-.sl.task .txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sm{width:18px;height:18px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:10px;font-weight:800}
-.sm.done{background:var(--green);color:#fff}
-.sm.warn{background:var(--wnbg);color:var(--wn);border:1.5px solid var(--amber)}
-.sm.plan{border:1.5px dashed rgba(255,255,255,.55)}
-.sl.on .sm.plan{border-color:var(--bd2)}
-.sl.doc::after{content:"↗";margin-left:auto;color:#9FB8F5;font-weight:800}
-.foot{margin-top:auto;padding:14px 10px 0;font-size:12px;color:#C9D8FF;border-top:1px solid rgba(255,255,255,.2);display:grid;gap:2px}
-.foot b{color:#fff;font-size:13px}
+.nav{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:12px;cursor:pointer;color:#D6E2FF;font-weight:600;font-size:14.5px;border:1px solid transparent;transition:.15s;text-decoration:none}
+.nav .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);flex:none;font-size:12px;font-weight:800}
+.nav svg{width:16px;height:16px;stroke-width:1.8}
+.nav:hover{color:#fff;background:rgba(255,255,255,.1)}
+.nav.on{color:#fff;background:linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,.04));border-color:rgba(255,255,255,.45)}
+.nav.on .ic{background:#fff;color:var(--side);border-color:#fff}
+.nav:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.side-h{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9FB8F5;padding:22px 12px 6px}
+.nav.doc{font-size:14px}
+.nav.doc::after{content:"↗";margin-left:auto;color:#9FB8F5;font-weight:800}
+.sub{display:grid;gap:2px;margin:2px 0 4px 20px;padding-left:12px;border-left:1px solid rgba(255,255,255,.22)}
+.nav.dd{padding:7px 10px;font-size:13.5px;gap:10px}
+.nav.dd i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.nav.dd.on{box-shadow:none}
+.prog.top{margin:0 0 12px}
+.foot{margin-top:auto;padding:14px 12px 0;font-size:12.5px;color:#C9D8FF;border-top:1px solid rgba(255,255,255,.2);display:grid;gap:3px}
+.foot b{color:#fff;font-size:13.5px}
 
-/* ---------- верхняя панель (мобильная) ---------- */
-.topbar{display:none}
-.scrim{display:none}
-
-/* ---------- основная область ---------- */
-main{padding:32px 40px 64px;min-width:0;width:100%;max-width:1440px}
-.head{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
-.eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-h1{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:0}
+/* основная область */
+main{padding:44px 52px 72px;max-width:1080px;width:100%;min-width:0}
+.view{display:none;animation:fade .3s ease}.view.on{display:block}
+@keyframes fade{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view,.day.on{animation:none}}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+h1{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:0 0 14px}
 h1 em{font-style:normal;color:var(--acc)}
-.goal{margin:16px 0 0;display:flex;gap:12px;align-items:baseline;padding:11px 16px;border-radius:12px;background:var(--tint);border-left:4px solid var(--acc);font-size:14.5px}
+.rule{width:64px;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:2px;margin:18px 0 26px}
+.sec{font-size:20px;font-weight:800;margin:36px 0 14px}
+.nb{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;font-size:13px;display:inline-grid;place-items:center;flex:none}
+
+.goal{display:flex;gap:14px;align-items:baseline;padding:14px 20px;border-radius:14px;background:var(--tint);border-left:4px solid var(--acc)}
 .goal>span{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);flex:none}
-.goal p{margin:0}.goal b{color:var(--acc)}
+.goal p{margin:0;font-size:15px}
+.goal b{color:var(--acc)}
 
 /* сводка */
-.summary{margin-top:16px;padding:14px 16px;border-radius:16px;background:#fff;border:1.5px solid var(--bd);display:grid;grid-template-columns:minmax(220px,1fr) auto;gap:10px 20px;align-items:center}
-.prog-h{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;font-weight:800;margin-bottom:7px}
-.prog-h span{color:var(--muted);font-weight:700}
-.bar{height:10px;border-radius:8px;background:#E6ECF8;overflow:hidden;display:flex}
-.bar i{display:block;height:100%;transition:width .4s}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1.5px solid var(--bd);background:#fff;font-size:13px;font-weight:800;color:var(--text);transition:.15s;white-space:nowrap}
-.chip b{font-size:13px;color:var(--fg)}
-.chip .d{width:8px;height:8px;border-radius:50%;background:var(--c)}
-.chip:hover{border-color:var(--bd2)}
-.chip.on{background:var(--side);border-color:var(--side);color:#fff}.chip.on b{color:#fff}
-.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stat{padding:18px 20px;border-radius:18px;background:#fff;border:1.5px solid var(--bd);border-top:4px solid var(--c)}
+.stat .l{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stat .v{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:8px 0 2px}
+.stat .s{font-size:13.5px;color:var(--muted)}
+.prog{margin-top:16px;padding:16px 20px;border-radius:16px;background:#fff;border:1.5px solid var(--bd)}
+.prog-h{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:8px}
+.prog-h span{color:var(--muted);font-weight:600}
+.bar{height:12px;border-radius:8px;background:#E6ECF8;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
 
-/* переключатель дней */
-.days{position:sticky;top:var(--top);z-index:5;margin:18px -40px 0;padding:10px 40px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:linear-gradient(180deg,rgba(240,245,255,.97),rgba(240,245,255,.9));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.days::-webkit-scrollbar{display:none}
-.days button{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--bd2);background:#fff;font-size:13.5px;font-weight:800;color:var(--acc);transition:.15s;white-space:nowrap}
-.days button .d{width:8px;height:8px;border-radius:50%;background:var(--c)}
-.days button small{font-size:11px;font-weight:800;color:var(--dim)}
-.days button .now{font-size:10px;text-transform:uppercase;letter-spacing:.06em;background:var(--orange);color:#fff;border-radius:6px;padding:1px 6px}
-.days button:hover:not(.on){background:var(--tint)}
-.days button.on{background:var(--side);border-color:var(--side);color:#fff}
-.days button.on small{color:#C9D8FF}
-.days button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* список трекера */
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.list li{display:flex;gap:14px;align-items:center;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.85)}
+.list .tx{flex:1;min-width:0}
+.list b{display:block;font-size:15px}
+.list .tx span{font-size:14px;color:var(--text)}
+.mk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:800;font-size:14px}
+.mk.ok{background:var(--green);color:#fff}
+.mk.wn{background:var(--wnbg);color:var(--wn);border:2px solid #E0A21A}
+.mk.no{background:#fff;border:2px dashed var(--bd2);color:var(--dim)}
+.pill{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:4px 11px;white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.no{background:#EBEFF7;color:var(--muted)}.pill.wn{background:var(--wnbg);color:var(--wn)}
+.open{all:unset;cursor:pointer;font-size:13px;font-weight:800;color:var(--acc);padding:7px 12px;border-radius:10px;border:1.5px solid var(--bd2);background:#fff;white-space:nowrap;transition:.15s}
+.open:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
+.open:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
-/* доска по дням */
-.board{margin-top:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start}
-.board.single{grid-template-columns:minmax(0,760px)}
-.col{border-radius:18px;background:rgba(255,255,255,.55);border:1.5px solid var(--bd);padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0;scroll-margin-top:80px}
-.col.today{border-color:var(--orange);box-shadow:0 0 0 3px rgba(248,120,24,.15);background:rgba(255,255,255,.75)}
-.col-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:4px 6px 6px;border-bottom:3px solid var(--c)}
-.col-h .w{font-weight:800;font-size:15px}
-.col-h .dt{font-size:12.5px;color:var(--muted);font-weight:700;white-space:nowrap}
-.col-h .now{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:var(--orange);color:#fff;border-radius:6px;padding:2px 6px}
-.col-h .cnt{margin-left:auto;font-size:12px;font-weight:800;color:var(--muted);background:#fff;border:1px solid var(--bd);border-radius:999px;padding:1px 8px}
-.empty{font-size:13px;color:var(--dim);padding:10px 6px;text-align:center}
-
-.card{background:#fff;border:1.5px solid var(--bd);border-radius:14px;transition:border-color .15s,box-shadow .15s;scroll-margin-top:90px}
-.card:hover{border-color:var(--bd2)}
-.card.s-done{background:#F8FCF9;border-color:#CDEBD8}
-.card.s-warn{background:#FFFCF2;border-color:#F1DB9C}
-.card.flash{animation:flash 1.6s ease}
-@keyframes flash{0%,40%{box-shadow:0 0 0 4px rgba(8,104,248,.35);border-color:var(--acc)}100%{box-shadow:none}}
-.card-h{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:flex-start;width:100%;padding:11px 12px 6px}
-.card-h:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:14px}
-.card-h .ct{flex:1;min-width:0;overflow-wrap:break-word}
-.card-h .ct b{hyphens:auto}
-.card-h b{display:block;font-size:14px;line-height:1.3}
-.card-h .cd{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
-.card-h .chev{margin-left:auto;flex:none;width:16px;height:16px;color:var(--dim);transition:transform .2s;margin-top:2px}
-.card.open .chev{transform:rotate(180deg)}
-.mk{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:800;font-size:12.5px}
-.mk.done{background:var(--green);color:#fff}
-.mk.warn{background:var(--wnbg);color:var(--wn);border:2px solid var(--amber)}
-.mk.plan{background:#fff;border:2px dashed var(--bd2);color:var(--dim)}
-.card-f{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 12px 11px 46px}
-.board:not(.single) .card-f,.board:not(.single) .card-x{padding-left:12px}
-.pill{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap}
-.pill.done{background:var(--okbg);color:var(--ok)}.pill.plan{background:#EBEFF7;color:var(--muted)}.pill.warn{background:var(--wnbg);color:var(--wn)}
-.due{font-size:11.5px;font-weight:700;color:var(--dim);white-space:nowrap}
-.open-l{all:unset;cursor:pointer;margin-left:auto;font-size:12px;font-weight:800;color:var(--acc);padding:5px 10px;border-radius:9px;border:1.5px solid var(--bd2);background:#fff;white-space:nowrap;transition:.15s}
-.open-l:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
-.open-l:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.card-x{display:none;padding:0 12px 12px 46px;font-size:13px;color:var(--text)}
-.card.open .card-x{display:block}
-.card-x p{margin:0 0 6px}
-.card-x ul{margin:4px 0 0;padding-left:18px}
-.card-x li{margin:2px 0}
-.card-x .lbl{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:2px}
-
-.res{border-radius:12px;border:1.5px dashed var(--bd2);padding:9px 12px;background:rgba(255,255,255,.7);font-size:12.5px}
-.res small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:2px}
+/* план недели */
+.hint{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--acc);background:var(--tint);border:1px dashed var(--bd2);border-radius:999px;padding:5px 12px;margin:0 0 12px}
+.hint::before{content:"👆"}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.seg button{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 16px;border-radius:999px;border:1.5px solid var(--bd2);font-size:14px;font-weight:800;color:var(--acc);background:#fff;display:flex;align-items:center;gap:8px;transition:.15s}
+.seg button:hover:not(.on){background:var(--tint)}
+.seg button.on{background:var(--side);border-color:var(--side);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.seg .d{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.day{display:none}.day.on{display:block;animation:fade .25s ease}
+.res{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid var(--bd2);border-radius:14px;padding:14px 18px;margin-top:12px}
+.res small{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);white-space:nowrap;padding-top:3px}
 .res p{margin:0}
+.next{display:flex;justify-content:space-between;gap:10px;margin-top:30px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;font-weight:800;font-size:14px;padding:10px 18px;border-radius:12px;background:var(--side);color:#fff;box-shadow:0 6px 14px rgba(10,63,168,.25);transition:.15s}
+.btn:hover{background:var(--acc)}
+.btn.ghost{background:#fff;color:var(--acc);border:1.5px solid var(--bd2);box-shadow:none}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
-/* один день крупнее */
-.board.single .col{padding:14px}
-.board.single .card-h b{font-size:15.5px}
-.board.single .card-h .cd{font-size:13.5px}
-.board.single .res{font-size:14px}
 
-/* ---------- адаптив ---------- */
-@media (max-width:1280px){
- .board:not(.single){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin:10px -40px 0;padding-left:40px;padding-right:40px;scroll-padding-left:40px}
- .board:not(.single) .col{scroll-snap-align:start}
-}
-@media (max-width:1100px){
- .summary{grid-template-columns:1fr}
-}
+/* трекер-таблица */
+.tbl{background:#fff;border-radius:18px;border:1.5px solid var(--bd);overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;min-width:720px}
+.tbl th{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 14px;border-bottom:2px solid var(--bd);background:#F7FAFF}
+.tbl td{padding:12px 14px;border-bottom:1px solid #EDF1F9;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td b{display:block;font-size:15px}
+.tbl td span:not(.pill):not(.mk):not(.dash){display:block;font-size:13.5px;color:var(--muted)}
+.tbl .c-mk{width:52px}.tbl .c-date{white-space:nowrap;font-weight:700;width:130px}.tbl .c-mat{width:120px}
+.tbl tr.r-ok{background:#F5FBF7}.tbl tr.r-wn{background:#FFFBF0}
+.dash{color:var(--dim)}
+.nav.on{background:#fff!important;color:var(--side)!important;border-color:#fff!important;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.nav.on .ic{background:var(--side)!important;color:#fff!important;border-color:var(--side)!important}
+@media (max-width:1000px){.stats{grid-template-columns:1fr 1fr}}
 @media (max-width:820px){
- :root{--top:56px}
+ body{font-size:15px}
  .app{display:block}
- .topbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;height:56px;padding:0 12px;padding-top:env(safe-area-inset-top);background:linear-gradient(90deg,#0A3FA8,#0B2F7E);color:#fff}
- .topbar .logo{width:32px;height:32px;border-radius:10px;grid-template-columns:repeat(2,9px)}
- .topbar .logo i{width:9px;height:9px}
- .topbar .tt{font-weight:800;font-size:15px;line-height:1.15;flex:1;min-width:0}
- .topbar .tt small{display:block;font-size:11.5px;font-weight:600;color:#C9D8FF}
- .burger{all:unset;cursor:pointer;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.12)}
- .burger svg{width:22px;height:22px;stroke-width:2}
- .burger:focus-visible{outline:2px solid #fff}
- aside{position:fixed;z-index:40;left:0;top:0;bottom:0;width:min(86vw,320px);height:auto;transform:translateX(-102%);transition:transform .25s ease;box-shadow:12px 0 32px rgba(0,0,0,.25);padding-top:calc(20px + env(safe-area-inset-top))}
- body.menu aside{transform:none}
- .scrim{display:block;position:fixed;inset:0;z-index:30;background:rgba(10,20,50,.45);opacity:0;pointer-events:none;transition:opacity .2s}
- body.menu .scrim{opacity:1;pointer-events:auto}
- body.menu{overflow:hidden}
- main{padding:18px 14px 56px}
- h1{font-size:27px}
- .goal{flex-direction:column;gap:2px;font-size:14px}
- .summary{padding:12px}
- .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px}
- .chips::-webkit-scrollbar{display:none}
- .days{margin:14px -14px 0;padding:8px 14px}
- .board:not(.single){grid-auto-flow:row;grid-template-columns:1fr;grid-auto-columns:auto;overflow:visible;margin:10px 0 0;padding:0}
- .board.single{grid-template-columns:1fr}
- .col{padding:10px}
- .card-h{padding:12px 12px 6px}
- .card-h b{font-size:15px}
- .card-h .cd{font-size:13px}
- .open-l{padding:7px 12px;font-size:13px}
+ aside{position:sticky;top:0;z-index:20;height:auto;flex-direction:row;align-items:center;gap:6px;padding:10px 12px;overflow-x:auto;scrollbar-width:none;box-shadow:0 4px 14px rgba(10,30,90,.25)}
+ aside::-webkit-scrollbar{display:none}
+ .brand{padding:0 4px 0 0}.brand>div:last-child{display:none}
+ .logo{width:34px;height:34px;border-radius:10px}
+ .nav{width:auto;flex:none;padding:8px 12px;font-size:14px;gap:8px;white-space:nowrap}
+ .nav .ic{width:24px;height:24px;border-radius:7px}
+ .nav .ic svg{width:14px;height:14px}
+ .sub,.side-h,.nav.doc,.foot{display:none}
+ main{padding:20px 14px 56px}
+ h1{font-size:28px}
+ .rule{margin:14px 0 18px}
+ .sec{font-size:18px;margin:26px 0 12px}
+ .goal,.res{flex-direction:column;gap:4px}
+ .stats{grid-template-columns:1fr}
+ .stat{padding:14px 16px}.stat .v{font-size:30px}
+ .list li{flex-wrap:wrap;padding:12px 14px}
+ .list .tx{flex:1 1 calc(100% - 46px)}
+ .list li .pill{margin-left:42px}
+ .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px 14px;padding:0 14px 2px}
+ .seg::-webkit-scrollbar{display:none}
+ .seg button{flex:none;padding:8px 14px}
+ /* таблица задач превращается в карточки */
+ .tbl{background:none;border:none;overflow:visible}
+ .tbl table{min-width:0}
+ .tbl thead{display:none}
+ .tbl table,.tbl tbody{display:block}
+ .tbl tr{display:grid;grid-template-columns:40px 1fr auto;grid-template-areas:"mk task task" "mk date st" "mk mat mat";gap:4px 8px;align-items:center;background:#fff;border:1.5px solid var(--bd);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+ .tbl tr.r-ok{background:#F5FBF7;border-color:#CDEBD8}.tbl tr.r-wn{background:#FFFBF0;border-color:#F1DB9C}
+ .tbl td{display:block;padding:0;border:none;width:auto!important}
+ .tbl td.c-mk{grid-area:mk;align-self:start}
+ .tbl td:nth-child(2){grid-area:task}
+ .tbl td.c-date{grid-area:date;font-size:13.5px;color:var(--muted)}
+ .tbl td:nth-child(4){grid-area:st;justify-self:end}
+ .tbl td.c-mat{grid-area:mat}
+ .tbl td.c-mat:has(.dash){display:none}
+ .tbl td.c-mat .open{display:inline-block;margin-top:4px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- body{background:#fff}.app{display:block}aside,.topbar,.scrim,.days,.chips{display:none!important}
- main{padding:0;max-width:none}
- .board,.board.single{display:grid!important;grid-template-columns:1fr!important;overflow:visible!important;margin:12px 0 0!important;padding:0!important}
- .col{break-inside:avoid}.card-x{display:block!important}.card{display:block!important}
+ body{background:#fff}.app{display:block}aside,.hint,.next,.seg{display:none!important}
+ main{padding:0;max-width:none}.view{display:block!important;animation:none}
+ #v-week{break-before:page}.day{display:block!important;margin-bottom:14px}
 }
 </style>
 </head>
 <body>
-
-<header class="topbar">
-  <div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="tt">Трекер недели<small id="tb-sub">30 ноября – 4 декабря</small></div>
-  <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-</header>
-<div class="scrim" id="scrim"></div>
-
 <div class="app">
-<aside id="side" aria-label="Навигация">
+<aside>
   <div class="brand"><div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><div class="t">Образовательная платформа</div><div class="k">Трекер и план недели</div></div></div>
-  <button class="sl" data-go="all" id="sl-all"><span class="sm done" style="background:#fff;color:var(--side)">∑</span><span class="txt">Вся неделя</span><span class="cnt" id="sl-all-cnt"></span></button>
-  <div class="side-h">Дни</div>
-  <nav id="side-days"></nav>
-  <div class="side-h">Все задачи</div>
-  <nav id="side-tasks"></nav>
+  <button class="nav" data-v="tracker"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>Трекер</button>
+  <button class="nav" data-v="week"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>План недели</button>
+  <div class="sub" id="side-days">
+    <button class="nav dd" data-day="mon" style="--c:var(--green)"><i></i>Пн · 30 ноября</button>
+    <button class="nav dd" data-day="tue" style="--c:var(--acc)"><i></i>Вт · 1 декабря</button>
+    <button class="nav dd" data-day="wed" style="--c:var(--acc2)"><i></i>Ср · 2 декабря</button>
+    <button class="nav dd" data-day="thu" style="--c:var(--teal)"><i></i>Чт · 3 декабря</button>
+    <button class="nav dd" data-day="fri" style="--c:var(--orange)"><i></i>Пт · 4 декабря</button>
+  </div>
   <div class="side-h">Материалы</div>
-  <nav id="side-docs"></nav>
-  <div class="foot"><b id="upd"></b><span id="wk"></span></div>
+  <a class="nav doc" href="https://docs.google.com/document/d/1B9Htv8LYceNQjsLN6JbVn-VLNvDTSh4c/edit?usp=sharing&amp;ouid=113003761748110813529&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Продуктовая концепция</a>
+  <a class="nav doc" href="https://docs.google.com/document/d/1KlbKZbyPa51xxW6bfIzOvz133eCewwgP/edit?usp=sharing&amp;ouid=113003761748110813529&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Брендбук</a>
+  <div class="foot"><b>Обновлено 30.11.2026</b><span>Неделя 30 ноября – 4 декабря</span></div>
 </aside>
 
 <main>
-  <div class="head">
-    <div>
-      <div class="eyebrow" id="eyebrow"></div>
-      <h1>Трекер <em>задач</em></h1>
-    </div>
-  </div>
-  <div class="goal"><span>Цель недели</span><p id="goal"></p></div>
 
-  <div class="summary">
-    <div>
-      <div class="prog-h">Выполнение недели<span id="prog-txt"></span></div>
-      <div class="bar" id="bar" role="img"></div>
-    </div>
-    <div class="chips" id="chips" role="group" aria-label="Фильтр по статусу"></div>
+<!-- ТРЕКЕР -->
+<section class="view" id="v-tracker">
+  <div class="eyebrow">Неделя 30 ноября – 4 декабря</div>
+  <h1>Трекер <em>задач</em></h1>
+  <div class="rule"></div>
+
+  <div class="goal"><span>Цель недели</span><p>Представить собственникам <b>концепцию и брендбук</b>, изучить продукты компании и <b>6 конкурентов</b>, определить направления конкурентной отстройки.</p></div>
+
+  <h2 class="sec">Все задачи недели</h2>
+  <div class="prog top">
+    <div class="prog-h">Выполнение недели<span>2 из 9 задач</span></div>
+    <div class="bar" role="img" aria-label="Готово 2 задачи из 9"><i style="width:22.2%;background:var(--green)"></i></div>
   </div>
 
-  <div class="days" id="days" role="tablist" aria-label="Дни недели"></div>
-  <div class="board" id="board"></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th></th><th>Задача</th><th>Срок</th><th>Статус</th><th>Материал</th></tr></thead>
+      <tbody>
+<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Продуктовая концепция и позиционирование</b><span>Миссия, видение, ценности, ЦА, варианты позиционирования</span></td><td class="c-date">30 ноября</td><td><span class="pill ok">Готово</span></td><td class="c-mat"><a class="open" href="https://docs.google.com/document/d/1B9Htv8LYceNQjsLN6JbVn-VLNvDTSh4c/edit?usp=sharing&amp;ouid=113003761748110813529&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Открыть ↗</a></td></tr>
+<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Предварительный брендбук</b><span>3 варианта названий и логотипов, палитра, шрифты, 5 персонажей</span></td><td class="c-date">30 ноября</td><td><span class="pill ok">Готово</span></td><td class="c-mat"><a class="open" href="https://docs.google.com/document/d/1KlbKZbyPa51xxW6bfIzOvz133eCewwgP/edit?usp=sharing&amp;ouid=113003761748110813529&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Открыть ↗</a></td></tr>
+<tr class="r-wn"><td class="c-mk"><span class="mk wn">!</span></td><td><b>Изучение продуктов компании</b><span>Скачала 30 ноября; изучение не начато</span></td><td class="c-date">1–3 декабря</td><td><span class="pill wn">Не начато</span></td><td class="c-mat"><span class="dash">—</span></td></tr>
+<tr class="r-no"><td class="c-mk"><span class="mk no">·</span></td><td><b>Котеич и Читания</b><span>2 карточки конкурентов со скриншотами и выводами</span></td><td class="c-date">1 декабря</td><td><span class="pill no">Запланировано</span></td><td class="c-mat"><span class="dash">—</span></td></tr>
+<tr class="r-no"><td class="c-mk"><span class="mk no">·</span></td><td><b>Реестр и шаблон сравнения</b><span>Реестр от 8 внешних продуктов, единый шаблон</span></td><td class="c-date">1 декабря</td><td><span class="pill no">Запланировано</span></td><td class="c-mat"><span class="dash">—</span></td></tr>
+<tr class="r-no"><td class="c-mk"><span class="mk no">·</span></td><td><b>Разумейкин и Учи.ру</b><span>Ещё 2 карточки, родительские сценарии</span></td><td class="c-date">2 декабря</td><td><span class="pill no">Запланировано</span></td><td class="c-mat"><span class="dash">—</span></td></tr>
+<tr class="r-no"><td class="c-mk"><span class="mk no">·</span></td><td><b>Kidskey и Мерсибо</b><span>Ещё 2 карточки, всего 6</span></td><td class="c-date">3 декабря</td><td><span class="pill no">Запланировано</span></td><td class="c-mat"><span class="dash">—</span></td></tr>
+<tr class="r-no"><td class="c-mk"><span class="mk no">·</span></td><td><b>Отзывы родителей</b><span>По 6 продуктам: потребности и жалобы</span></td><td class="c-date">3 декабря</td><td><span class="pill no">Запланировано</span></td><td class="c-mat"><span class="dash">—</span></td></tr>
+<tr class="r-no"><td class="c-mk"><span class="mk no">·</span></td><td><b>Матрица и гипотезы отстройки</b><span>3–5 гипотез, вопросы собственникам, план на 7–11 декабря</span></td><td class="c-date">4 декабря</td><td><span class="pill no">Запланировано</span></td><td class="c-mat"><span class="dash">—</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2 class="sec">Итоги на 30.11</h2>
+  <div class="stats">
+    <div class="stat" style="--c:var(--green)"><div class="l">Готово</div><div class="v">2</div><div class="s">концепция и брендбук</div></div>
+    <div class="stat" style="--c:#E0A21A"><div class="l">Не начато</div><div class="v">1</div><div class="s">продукты компании: начну 1 декабря</div></div>
+    <div class="stat" style="--c:var(--acc)"><div class="l">Запланировано</div><div class="v">6</div><div class="s">задач на 1–4 декабря</div></div>
+  </div>
+  <div class="next"><span></span><button class="btn" data-v="week">План по дням →</button></div>
+</section>
+
+<!-- ПЛАН НЕДЕЛИ -->
+<section class="view" id="v-week">
+  <div class="eyebrow">30 ноября – 4 декабря 2026</div>
+  <h1>План <em>недели</em></h1>
+  <div class="rule"></div>
+  <p class="hint">Выберите день</p>
+  <div class="seg" id="days">
+    <button data-d="mon" class="on" style="--c:var(--green)"><span class="d"></span>Пн · 30 ноября</button>
+    <button data-d="tue" style="--c:var(--acc)"><span class="d"></span>Вт · 1 декабря</button>
+    <button data-d="wed" style="--c:var(--acc2)"><span class="d"></span>Ср · 2 декабря</button>
+    <button data-d="thu" style="--c:var(--teal)"><span class="d"></span>Чт · 3 декабря</button>
+    <button data-d="fri" style="--c:var(--orange)"><span class="d"></span>Пт · 4 декабря</button>
+  </div>
+
+  <div class="day on" id="d-mon">
+    <h2 class="sec" style="margin-top:8px">Понедельник, 30 ноября · выполнено</h2>
+    <ul class="list">
+      <li><span class="mk ok">✓</span><div class="tx"><b>Продуктовая концепция и позиционирование</b><span>Подготовила миссию, видение, ценности, ЦА и варианты позиционирования</span></div><span class="pill ok">Готово</span></li>
+      <li><span class="mk ok">✓</span><div class="tx"><b>Предварительный брендбук</b><span>Подготовила 3 варианта названий и логотипов, палитру, шрифты, персонажей</span></div><span class="pill ok">Готово</span></li>
+      <li><span class="mk wn">!</span><div class="tx"><b>Продукты компании</b><span>Скачала для анализа, изучение перенесено на вторник</span></div><span class="pill wn">Не начато</span></li>
+    </ul>
+  </div>
+  <div class="day" id="d-tue">
+    <h2 class="sec" style="margin-top:8px">Вторник, 1 декабря</h2>
+    <ul class="list">
+      <li><i class="nb">1</i><div class="tx"><b>Котеич и Читания</b><span>Начинаю углублённый анализ: обучение чтению, задания, обратная связь, прогресс, участие родителей</span></div></li>
+      <li><i class="nb">2</i><div class="tx"><b>Продукты компании</b><span>Начинаю изучать: назначение, контент, учебные сценарии, дизайн, полезные наработки</span></div></li>
+      <li><i class="nb">3</i><div class="tx"><b>Шаблон и реестр</b><span>Составлю единый шаблон сравнения и реестр внешних конкурентов</span></div></li>
+    </ul>
+    <div class="res"><small>Результат</small><p>2 карточки конкурентов со скриншотами и выводами, реестр от 8 продуктов, первые наблюдения по продуктам компании</p></div>
+  </div>
+  <div class="day" id="d-wed">
+    <h2 class="sec" style="margin-top:8px">Среда, 2 декабря</h2>
+    <ul class="list">
+      <li><i class="nb" style="background:var(--acc2)">1</i><div class="tx"><b>Разумейкин и Учи.ру</b><span>Изучаю обучение чтению, сценарии, возможности для родителей и тарифы</span></div></li>
+      <li><i class="nb" style="background:var(--acc2)">2</i><div class="tx"><b>Продукты компании</b><span>Продолжаю изучение</span></div></li>
+    </ul>
+    <div class="res"><small>Результат</small><p>Ещё 2 карточки конкурентов, наблюдения по родительским сценариям и внутренним наработкам</p></div>
+  </div>
+  <div class="day" id="d-thu">
+    <h2 class="sec" style="margin-top:8px">Четверг, 3 декабря</h2>
+    <ul class="list">
+      <li><i class="nb" style="background:var(--teal)">1</i><div class="tx"><b>Kidskey и Мерсибо</b><span>Изучаю обучение с педагогом и специализированные упражнения</span></div></li>
+      <li><i class="nb" style="background:var(--teal)">2</i><div class="tx"><b>Отзывы родителей</b><span>Собираю отзывы по 6 продуктам: потребности и жалобы</span></div></li>
+      <li><i class="nb" style="background:var(--teal)">3</i><div class="tx"><b>Продукты компании</b><span>Завершаю изучение и сопоставляю с конкурентами</span></div></li>
+    </ul>
+    <div class="res"><small>Результат</small><p>Всего 6 карточек конкурентов, подборка отзывов, материалы внутреннего аудита</p></div>
+  </div>
+  <div class="day" id="d-fri">
+    <h2 class="sec" style="margin-top:8px">Пятница, 4 декабря</h2>
+    <ul class="list">
+      <li><i class="nb" style="background:var(--orange)">1</i><div class="tx"><b>Сравнительная матрица</b><span>Сопоставляю 6 конкурентов и продукты компании</span></div></li>
+      <li><i class="nb" style="background:var(--orange)">2</i><div class="tx"><b>Гипотезы отстройки</b><span>Формулирую 3–5 гипотез: чем продукт полезнее ребёнку и родителю</span></div></li>
+      <li><i class="nb" style="background:var(--orange)">3</i><div class="tx"><b>Вопросы и план</b><span>Готовлю вопросы собственникам и для интервью родителей, план на 7–11 декабря</span></div></li>
+    </ul>
+    <div class="res"><small>Результат</small><p>Сравнительная матрица и промежуточный отчёт с рекомендациями</p></div>
+  </div>
+  <div class="next"><button class="btn ghost" data-v="tracker">← Трекер</button><span></span></div>
+</section>
+
 </main>
 </div>
 
 <script>
-/* =====================================================================
-   ДАННЫЕ ТРЕКЕРА — меняйте здесь.
-   status: "done" — Готово, "warn" — Не начато / просрочено, "plan" — Запланировано
-   days:   в какие дни задача стоит в плане (mon, tue, wed, thu, fri)
-   notes:  что делается по задаче в конкретный день
-   link:   ссылка на материал (или пусто)
-   ===================================================================== */
-const WEEK = {
-  label: "Неделя 30 ноября – 4 декабря",
-  updated: "Обновлено 30.11.2026",
-  goal: "Представить собственникам <b>концепцию и брендбук</b>, изучить продукты компании и <b>6 конкурентов</b>, определить направления конкурентной отстройки."
-};
-
-const DAYS = [
-  {id:"mon", short:"Пн", full:"Понедельник", date:"30 ноября", iso:"2026-11-30", c:"var(--green)",
-   result:"Концепция и брендбук готовы; продукты компании скачаны для анализа"},
-  {id:"tue", short:"Вт", full:"Вторник", date:"1 декабря", iso:"2026-12-01", c:"var(--acc)",
-   result:"2 карточки конкурентов со скриншотами и выводами, реестр от 8 продуктов, первые наблюдения по продуктам компании"},
-  {id:"wed", short:"Ср", full:"Среда", date:"2 декабря", iso:"2026-12-02", c:"var(--acc2)",
-   result:"Ещё 2 карточки конкурентов, наблюдения по родительским сценариям и внутренним наработкам"},
-  {id:"thu", short:"Чт", full:"Четверг", date:"3 декабря", iso:"2026-12-03", c:"var(--teal)",
-   result:"Всего 6 карточек конкурентов, подборка отзывов, материалы внутреннего аудита"},
-  {id:"fri", short:"Пт", full:"Пятница", date:"4 декабря", iso:"2026-12-04", c:"var(--orange)",
-   result:"Сравнительная матрица и промежуточный отчёт с рекомендациями"}
-];
-
-const TASKS = [
-  {id:"concept", title:"Продуктовая концепция и позиционирование", desc:"Миссия, видение, ценности, ЦА, варианты позиционирования",
-   due:"30 ноября", status:"done", days:["mon"],
-   notes:{mon:"Подготовила миссию, видение, ценности, ЦА и варианты позиционирования"},
-   link:"https://docs.google.com/document/d/1B9Htv8LYceNQjsLN6JbVn-VLNvDTSh4c/edit?usp=sharing&ouid=113003761748110813529&rtpof=true&sd=true"},
-  {id:"brandbook", title:"Предварительный брендбук", desc:"2 варианта названий и логотипов, палитра, шрифты, 5 персонажей",
-   due:"30 ноября", status:"done", days:["mon"],
-   notes:{mon:"Подготовила 2 варианта названий и логотипов, палитру, шрифты, персонажей"},
-   link:"https://docs.google.com/document/d/1KlbKZbyPa51xxW6bfIzOvz133eCewwgP/edit?usp=sharing&ouid=113003761748110813529&rtpof=true&sd=true"},
-  {id:"company", title:"Изучение продуктов компании", desc:"Скачала 30 ноября; изучение не начато",
-   due:"1–3 декабря", status:"warn", days:["mon","tue","wed","thu"],
-   notes:{mon:"Скачала для анализа, изучение перенесено на вторник",
-          tue:"Начинаю изучать: назначение, контент, учебные сценарии, дизайн, полезные наработки",
-          wed:"Продолжаю изучение",
-          thu:"Завершаю изучение и сопоставляю с конкурентами"}},
-  {id:"kot", title:"Котеич и Читания", desc:"2 карточки конкурентов со скриншотами и выводами",
-   due:"1 декабря", status:"plan", days:["tue"],
-   notes:{tue:"Углублённый анализ: обучение чтению, задания, обратная связь, прогресс, участие родителей"}},
-  {id:"registry", title:"Реестр и шаблон сравнения", desc:"Реестр от 8 внешних продуктов, единый шаблон",
-   due:"1 декабря", status:"plan", days:["tue"],
-   notes:{tue:"Составлю единый шаблон сравнения и реестр внешних конкурентов"}},
-  {id:"razum", title:"Разумейкин и Учи.ру", desc:"Ещё 2 карточки, родительские сценарии",
-   due:"2 декабря", status:"plan", days:["wed"],
-   notes:{wed:"Изучаю обучение чтению, сценарии, возможности для родителей и тарифы"}},
-  {id:"kidskey", title:"Kidskey и Мерсибо", desc:"Ещё 2 карточки, всего 6",
-   due:"3 декабря", status:"plan", days:["thu"],
-   notes:{thu:"Изучаю обучение с педагогом и специализированные упражнения"}},
-  {id:"reviews", title:"Отзывы родителей", desc:"По 6 продуктам: потребности и жалобы",
-   due:"3 декабря", status:"plan", days:["thu"],
-   notes:{thu:"Собираю отзывы по 6 продуктам: потребности и жалобы"}},
-  {id:"matrix", title:"Матрица и гипотезы отстройки", desc:"3–5 гипотез, вопросы собственникам, план на 7–11 декабря",
-   due:"4 декабря", status:"plan", days:["fri"],
-   steps:{fri:["Сравнительная матрица: 6 конкурентов и продукты компании",
-               "Гипотезы отстройки: 3–5 гипотез — чем продукт полезнее ребёнку и родителю",
-               "Вопросы собственникам и для интервью родителей, план на 7–11 декабря"]}}
-];
-/* ===================================================================== */
-
-const ST = {done:{t:"Готово",m:"✓",c:"var(--green)"}, warn:{t:"Не начато",m:"!",c:"var(--amber)"}, plan:{t:"Запланировано",m:"",c:"var(--bd2)"}};
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
-const mobile = () => matchMedia("(max-width:820px)").matches;
-
-/* сегодня */
-const todayIso = (() => {const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");})();
-const todayDay = DAYS.find(d => d.iso === todayIso);
-const defaultDay = todayDay ? todayDay.id : (todayIso < DAYS[0].iso ? DAYS[0].id : DAYS[DAYS.length-1].id);
-
-let view = "all";          // "all" или id дня
-let filter = "all";        // "all" | done | warn | plan
-const opened = new Set();  // раскрытые карточки
-
-/* шапка и сводка */
-$("#eyebrow").textContent = WEEK.label;
-$("#goal").innerHTML = WEEK.goal;
-$("#upd").textContent = WEEK.updated;
-$("#wk").textContent = WEEK.label;
-const count = s => TASKS.filter(t => s === "all" || t.status === s).length;
-const total = TASKS.length, done = count("done");
-$("#prog-txt").textContent = `${done} из ${total} задач`;
-const bar = $("#bar");
-bar.setAttribute("aria-label", `Готово ${done} из ${total}`);
-bar.innerHTML = ["done","warn"].map(s => `<i style="width:${count(s)/total*100}%;background:${ST[s].c}"></i>`).join("");
-
-const CHIPS = [["all","Все задачи","var(--side)"],["done","Готово",ST.done.c],["warn","Не начато",ST.warn.c],["plan","Запланировано",ST.plan.c]];
-$("#chips").innerHTML = CHIPS.map(([k,t,c]) => `<button class="chip" data-f="${k}" aria-pressed="false" style="--c:${c}"><span class="d"></span>${t} <b>${count(k)}</b></button>`).join("");
-
-/* боковая панель */
-$("#sl-all-cnt").textContent = total;
-$("#side-days").innerHTML = DAYS.map(d => {
-  const n = TASKS.filter(t => t.days.includes(d.id)).length;
-  return `<button class="sl" data-go="${d.id}" style="--c:${d.c}"><span class="dot"></span><span class="txt">${d.full}<span class="sub">${d.date}</span></span>${d===todayDay?'<span class="tag">сегодня</span>':''}<span class="cnt">${n}</span></button>`;
-}).join("");
-$("#side-tasks").innerHTML = TASKS.map(t => `<button class="sl task" data-task="${t.id}" title="${esc(t.title)} — ${ST[t.status].t}"><span class="sm ${t.status}">${ST[t.status].m}</span><span class="txt">${esc(t.title)}</span></button>`).join("");
-$("#side-docs").innerHTML = TASKS.filter(t => t.link).map(t => `<a class="sl doc" href="${esc(t.link)}" target="_blank" rel="noopener"><span class="txt">${esc(t.title)}</span></a>`).join("");
-
-/* переключатель дней */
-$("#days").innerHTML = `<button data-go="all" role="tab"><span class="d" style="background:var(--side)"></span>Вся неделя</button>` +
-  DAYS.map(d => `<button data-go="${d.id}" role="tab" style="--c:${d.c}"><span class="d"></span>${d.short} <small>${d.date}</small>${d===todayDay?'<span class="now">сегодня</span>':''}</button>`).join("");
-
-/* карточка */
-function card(t, d){
-  const st = ST[t.status], key = t.id + "-" + d.id;
-  const note = t.notes && t.notes[d.id], steps = t.steps && t.steps[d.id];
-  const multi = t.days.length > 1 ? `<p><span class="lbl">Срок</span>${esc(t.due)} · в плане ${t.days.length} ${t.days.length<5?"дня":"дней"}</p>` : "";
-  const x = (note ? `<p><span class="lbl">Задача целиком</span>${esc(t.desc)}</p>` : "") +
-            (steps ? `<span class="lbl">Шаги</span><ul>${steps.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : "") + multi;
-  return `<article class="card s-${t.status}${opened.has(key)?" open":""}" id="c-${key}" data-key="${key}" data-task="${t.id}">
-    <button class="card-h" aria-expanded="${opened.has(key)}"><span class="mk ${t.status}">${st.m}</span><span class="ct"><b>${esc(t.title)}</b><span class="cd">${esc(note || t.desc)}</span></span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
-    <div class="card-f"><span class="pill ${t.status}">${st.t}</span><span class="due">срок: ${esc(t.due)}</span>${t.link?`<a class="open-l" href="${esc(t.link)}" target="_blank" rel="noopener">Открыть ↗</a>`:""}</div>
-    <div class="card-x">${x}</div>
-  </article>`;
+const views=[...document.querySelectorAll('.view')], navs=[...document.querySelectorAll('.nav[data-v]')];
+function show(v){
+  views.forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  navs.forEach(n=>n.classList.toggle('on',n.dataset.v===v));
+  window.scrollTo({top:0,behavior:'smooth'});
+  try{history.replaceState(null,'','#'+v)}catch(e){}
 }
-
-/* доска */
-function render(){
-  const list = view === "all" ? DAYS : DAYS.filter(d => d.id === view);
-  const board = $("#board");
-  board.classList.toggle("single", view !== "all");
-  board.innerHTML = list.map(d => {
-    const items = TASKS.filter(t => t.days.includes(d.id) && (filter === "all" || t.status === filter));
-    const all = TASKS.filter(t => t.days.includes(d.id)).length;
-    return `<section class="col${d===todayDay?" today":""}" id="col-${d.id}" style="--c:${d.c}" aria-label="${d.full}, ${d.date}">
-      <header class="col-h"><span class="w">${view==="all"?d.short:d.full}</span><span class="dt">${d.date}</span>${d===todayDay&&view!=="all"?'<span class="now">сегодня</span>':''}<span class="cnt">${filter==="all"?all:items.length+" / "+all}</span></header>
-      ${items.length ? items.map(t => card(t, d)).join("") : `<div class="empty">Нет задач с этим статусом</div>`}
-      ${d.result ? `<div class="res"><small>${d.iso < todayIso ? "Итог дня" : "Результат дня"}</small><p>${esc(d.result)}</p></div>` : ""}
-    </section>`;
-  }).join("");
-
-  document.querySelectorAll("[data-go]").forEach(b => {
-    const on = b.dataset.go === view;
-    b.classList.toggle("on", on);
-    if (b.getAttribute("role") === "tab") b.setAttribute("aria-selected", on);
-  });
-  document.querySelectorAll(".chip").forEach(b => {const on=b.dataset.f===filter; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on);});
-  const act = document.querySelector("#days button.on");
-  if (act) { const bx = $("#days"); bx.scrollLeft = act.offsetLeft - bx.clientWidth/2 + act.clientWidth/2; }
-  const d = DAYS.find(x => x.id === view);
-  $("#tb-sub").textContent = d ? `${d.full}, ${d.date}` : "30 ноября – 4 декабря";
-  // на планшете прокрутить ленту к сегодняшнему дню
-  if (view === "all" && todayDay && !mobile()) {
-    const col = document.getElementById("col-" + todayDay.id);
-    if (col && board.scrollWidth > board.clientWidth) board.scrollLeft = col.offsetLeft - board.offsetLeft - 40;
-  }
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]'); if(b) show(b.dataset.v);});
+const start=(location.hash||'#tracker').slice(1); show(document.getElementById('v-'+start)?start:'tracker');
+const days=document.getElementById('days');
+function pickDay(d){
+  [...days.children].forEach(x=>x.classList.toggle('on',x.dataset.d===d));
+  document.querySelectorAll('.day').forEach(x=>x.classList.toggle('on',x.id==='d-'+d));
+  document.querySelectorAll('.nav.dd').forEach(x=>x.classList.toggle('on',x.dataset.day===d));
 }
-
-function setView(v, push=true){
-  view = v; render();
-  if (push) try{history.replaceState(null,"", v==="all" ? "#tracker" : "#day-"+v)}catch(e){}
-  closeMenu();
-}
-
-function focusTask(id){
-  const t = TASKS.find(x => x.id === id); if (!t) return;
-  filter = "all";
-  const d = (todayDay && t.days.includes(todayDay.id)) ? todayDay.id : t.days[0];
-  if (mobile()) view = d;
-  opened.add(id + "-" + d);
-  render(); closeMenu();
-  const el = document.getElementById("c-" + id + "-" + d);
-  if (el){ el.scrollIntoView({behavior:"smooth", block:"center", inline:"center"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
-  document.querySelectorAll(".sl.task").forEach(b => b.classList.toggle("on", b.dataset.task === id));
-}
-
-/* меню на телефоне */
-function openMenu(){document.body.classList.add("menu"); $("#burger").setAttribute("aria-expanded","true");}
-function closeMenu(){document.body.classList.remove("menu"); $("#burger").setAttribute("aria-expanded","false");}
-$("#burger").addEventListener("click", () => document.body.classList.contains("menu") ? closeMenu() : openMenu());
-$("#scrim").addEventListener("click", closeMenu);
-document.addEventListener("keydown", e => {if (e.key === "Escape") closeMenu();});
-
-/* клики */
-document.addEventListener("click", e => {
-  const go = e.target.closest("[data-go]"); if (go){ setView(go.dataset.go); document.querySelectorAll(".sl.task").forEach(b=>b.classList.remove("on")); return; }
-  const f = e.target.closest(".chip"); if (f){ filter = f.dataset.f; render(); return; }
-  const st = e.target.closest(".sl.task"); if (st){ focusTask(st.dataset.task); return; }
-  const h = e.target.closest(".card-h"); if (h){
-    const c = h.closest(".card"), k = c.dataset.key;
-    opened.has(k) ? opened.delete(k) : opened.add(k);
-    c.classList.toggle("open"); h.setAttribute("aria-expanded", c.classList.contains("open"));
-  }
-});
-
-/* свайп по дням на телефоне */
-let sx = null, sy = null;
-$("#board").addEventListener("touchstart", e => {sx = e.touches[0].clientX; sy = e.touches[0].clientY;}, {passive:true});
-$("#board").addEventListener("touchend", e => {
-  if (sx === null || view === "all") return;
-  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
-  if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-  const i = DAYS.findIndex(d => d.id === view), j = i + (dx < 0 ? 1 : -1);
-  if (DAYS[j]) setView(DAYS[j].id);
-}, {passive:true});
-
-/* старт: ссылки #tracker, #week и #day-xxx продолжают работать */
-const h = location.hash.slice(1);
-if (h.startsWith("day-") && DAYS.some(d => "day-"+d.id === h)) view = h.slice(4);
-else if (h === "week") view = defaultDay;
-else view = mobile() ? defaultDay : "all";
-render();
+days.addEventListener('click',e=>{const b=e.target.closest('button'); if(b) pickDay(b.dataset.d);});
+document.querySelectorAll('.nav.dd').forEach(b=>b.addEventListener('click',()=>{show('week'); pickDay(b.dataset.day);}));
 </script>
 </body>
 </html>
