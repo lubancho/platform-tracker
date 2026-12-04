@@ -126,7 +126,7 @@ button.stat.on{border-color:var(--c);box-shadow:0 0 0 3px var(--c) inset,0 8px 2
 .tbl tr:last-child td{border-bottom:none}
 .tbl td b{display:block;font-size:15px}
 .tbl td span:not(.pill):not(.mk):not(.dash){display:block;font-size:13.5px;color:var(--muted)}
-.tbl .c-mk{width:52px}.tbl .c-date{white-space:nowrap;font-weight:700;width:130px}.tbl .c-mat{width:120px}
+.tbl .c-mk{width:52px}.tbl .c-date{white-space:nowrap;font-weight:700;width:130px}.tbl .c-mat{width:150px}
 .tbl tr.r-ok{background:#F5FBF7}.tbl tr.r-wn{background:#FFFBF0}
 .dash{color:var(--dim)}
 .nav.on{background:#fff!important;color:var(--side)!important;border-color:#fff!important;box-shadow:0 6px 16px rgba(0,0,0,.18)}
@@ -214,11 +214,6 @@ button.stat.on{border-color:var(--c);box-shadow:0 0 0 3px var(--c) inset,0 8px 2
   <button class="nav" data-v="tracker"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>Трекер</button>
   <button class="nav" data-v="week"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>План недели</button>
   <button class="nav" data-v="month"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg></span>План на месяц</button>
-  <div class="side-h">Материалы</div>
-  <a class="nav doc" href="https://drive.google.com/file/d/1e5QFTxAdgUypBMx1eLZf9P0zMADOWzIC/view?usp=sharing" target="_blank" rel="noopener"><span class="ic">М</span>Методология</a>
-  <a class="nav doc" href="https://miro.com/app/board/uXjVEGlMhR8=/?share_link_id=694908345651" target="_blank" rel="noopener"><span class="ic">Т</span>Траектория в Miro</a>
-  <a class="nav doc" href="https://astonishing-clafoutis-c6deb6.netlify.app/" target="_blank" rel="noopener"><span class="ic">У</span>Прототип урока</a>
-  <a class="nav doc" href="https://drive.google.com/file/d/1HVSG1sOiOJoksvUGBD-K_rkLf0H9oI_m/view?usp=sharing" target="_blank" rel="noopener"><span class="ic">К</span>Конкуренты</a>
   <div class="foot"><b>Обновлено 04.12.2026</b><span>Дальше: учебный план, 7–25 декабря</span></div>
 </aside>
 
@@ -235,7 +230,7 @@ button.stat.on{border-color:var(--c);box-shadow:0 0 0 3px var(--c) inset,0 8px 2
   <h2 class="sec">Итоги на 4 декабря</h2>
   <div class="stats">
     <button class="stat" data-f="ok" style="--c:var(--green)"><div class="l">Готово</div><div class="v">11</div><div class="s">все задачи недели закрыты</div><span class="go">Показать задачи →</span></button>
-    <a class="stat" href="#materials" style="--c:var(--acc2);text-decoration:none;color:inherit"><div class="l">Материалы</div><div class="v">4</div><div class="s">методология, Miro, прототип, конкуренты</div><span class="go">Открыть →</span></a>
+    <div class="stat" style="--c:var(--acc2)"><div class="l">Методология</div><div class="v">✓</div><div class="s">подтверждена 4 декабря</div></div>
     <button class="stat" data-v="month" style="--c:var(--acc)"><div class="l">Дальше</div><div class="v">3</div><div class="s">спринта на учебный план, 7–25 декабря</div><span class="go">План на месяц →</span></button>
   </div>
   <div class="prog">
@@ -243,30 +238,22 @@ button.stat.on{border-color:var(--c);box-shadow:0 0 0 3px var(--c) inset,0 8px 2
     <div class="bar" role="img" aria-label="Готово 11 задач из 11"><i style="width:100%;background:var(--green)"></i></div>
   </div>
 
-  <h2 class="sec" id="materials">Материалы методологии</h2>
-  <ul class="list">
-    <li><i class="nb">1</i><div class="tx"><b>Презентация: концепция и методология</b><span>29 слайдов: идея, механики, ступени и входы, урок, миссия дня, первая история, траектория, родитель, удержание</span></div><a class="open" href="https://drive.google.com/file/d/1e5QFTxAdgUypBMx1eLZf9P0zMADOWzIC/view?usp=sharing" target="_blank" rel="noopener">Открыть</a></li>
-    <li><i class="nb">2</i><div class="tx"><b>Траектория ребёнка и удержание</b><span>Визуализация в Miro</span></div><a class="open" href="https://miro.com/app/board/uXjVEGlMhR8=/?share_link_id=694908345651" target="_blank" rel="noopener">Открыть</a></li>
-    <li><i class="nb">3</i><div class="tx"><b>Прототип урока</b><span>Как примерно будет выглядеть урок по методологии</span></div><a class="open" href="https://astonishing-clafoutis-c6deb6.netlify.app/" target="_blank" rel="noopener">Открыть</a></li>
-    <li><i class="nb">4</i><div class="tx"><b>Итог по конкурентам</b><span>Презентация: плюсы и минусы, методики, отзывы родителей</span></div><a class="open" href="https://drive.google.com/file/d/1HVSG1sOiOJoksvUGBD-K_rkLf0H9oI_m/view?usp=sharing" target="_blank" rel="noopener">Открыть</a></li>
-  </ul>
-
   <div class="tbl-h" id="tasks"><h2 class="sec" id="tasks-title">Все задачи недели</h2><button class="showall" id="showall" hidden>Показать все задачи</button></div>
   <div class="tbl">
     <table>
-      <thead><tr><th></th><th>Задача</th><th>Срок</th><th>Статус</th></tr></thead>
+      <thead><tr><th></th><th>Задача</th><th>Срок</th><th>Материалы</th><th>Статус</th></tr></thead>
       <tbody>
-<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Концепция продукта</b><span>Миссия, ценности, для кого продукт, варианты позиционирования</span></td><td class="c-date">30 ноября</td><td><span class="pill ok">Готово</span></td></tr>
-<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Черновик брендбука</b><span>3 варианта названия и логотипа, цвета, шрифты, 5 персонажей</span></td><td class="c-date">30 ноября</td><td><span class="pill ok">Готово</span></td></tr>
-<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Разбор Котеича, Разумейкина и «ЧИТАНИЯ»</b><span>Как учат читать, типы заданий, кабинет родителя, плюсы и минусы, что берём себе</span></td><td class="c-date">1 декабря</td><td><span class="pill ok">Готово</span></td></tr>
-<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Отбор основных конкурентов</b><span>Из 19 сервисов выбрала 4 и сравнила по шести признакам: возраст 5–7 лет, приложение или сайт, как учат, сколько направлений и есть ли опора на ФГОС, работа с родителем, как долго ребёнок занимается</span></td><td class="c-date">1 декабря</td><td><span class="pill ok">Готово</span></td></tr>
-<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Разбор IQsha</b><span>Записала экран в разделе для 5–6 лет и описала по тем же шести признакам</span></td><td class="c-date">2 декабря</td><td><span class="pill ok">Готово</span></td></tr>
-<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Отзывы родителей</b><span>По 4 конкурентам: что нравится, на что жалуются, чего не хватает</span></td><td class="c-date">2 декабря</td><td><span class="pill ok">Готово</span></td></tr>
-<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Итог по конкурентам</b><span>Выводы по конкурентам: плюсы и минусы, методики, отзывы и что из их опыта стоит взять. <a href="https://drive.google.com/file/d/1HVSG1sOiOJoksvUGBD-K_rkLf0H9oI_m/view?usp=sharing" target="_blank" rel="noopener">Открыть презентацию</a></span></td><td class="c-date">2 декабря</td><td><span class="pill ok">Готово</span></td></tr>
-<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Способы обучения и нормативные требования</b><span>Звуковой метод как основа; приёмы Эльконина, Монтессори, Чаплыгина, Зайцева, диалогическое чтение, HighScope. Нормативы: ФГОС ДО, ФОП ДО, СанПиН 1.2.3685-21, 273-ФЗ, 152-ФЗ, 436-ФЗ</span></td><td class="c-date">3 декабря</td><td><span class="pill ok">Готово</span></td></tr>
-<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Концепция и методология «Смекалят»</b><span>Методология подтверждена. Звуковой метод, 5 ступеней, 3 входа (А, Б, В), урок 8 минут, миссия дня, свободные дни, механики (роль героя, карта слов, монеты, книжка), первая история «Лесная почта» на 16 глав, родитель и удержание. <a href="https://drive.google.com/file/d/1e5QFTxAdgUypBMx1eLZf9P0zMADOWzIC/view?usp=sharing" target="_blank" rel="noopener">Открыть презентацию</a></span></td><td class="c-date">4 декабря</td><td><span class="pill ok">Готово</span></td></tr>
-<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Визуализация в Miro</b><span>Траектория ребёнка по ступеням и механики удержания. <a href="https://miro.com/app/board/uXjVEGlMhR8=/?share_link_id=694908345651" target="_blank" rel="noopener">Открыть доску</a></span></td><td class="c-date">4 декабря</td><td><span class="pill ok">Готово</span></td></tr>
-<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Прототип урока</b><span>Небольшой прототип: как примерно будет выглядеть урок по методологии. <a href="https://astonishing-clafoutis-c6deb6.netlify.app/" target="_blank" rel="noopener">Открыть прототип</a></span></td><td class="c-date">4 декабря</td><td><span class="pill ok">Готово</span></td></tr>
+<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Концепция продукта</b><span>Миссия, ценности, для кого продукт, варианты позиционирования</span></td><td class="c-date">30 ноября</td><td class="c-mat"><span class="dash">—</span></td><td><span class="pill ok">Готово</span></td></tr>
+<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Черновик брендбука</b><span>3 варианта названия и логотипа, цвета, шрифты, 5 персонажей</span></td><td class="c-date">30 ноября</td><td class="c-mat"><span class="dash">—</span></td><td><span class="pill ok">Готово</span></td></tr>
+<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Разбор Котеича, Разумейкина и «ЧИТАНИЯ»</b><span>Как учат читать, типы заданий, кабинет родителя, плюсы и минусы, что берём себе</span></td><td class="c-date">1 декабря</td><td class="c-mat"><span class="dash">—</span></td><td><span class="pill ok">Готово</span></td></tr>
+<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Отбор основных конкурентов</b><span>Из 19 сервисов выбрала 4 и сравнила по шести признакам: возраст 5–7 лет, приложение или сайт, как учат, сколько направлений и есть ли опора на ФГОС, работа с родителем, как долго ребёнок занимается</span></td><td class="c-date">1 декабря</td><td class="c-mat"><span class="dash">—</span></td><td><span class="pill ok">Готово</span></td></tr>
+<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Разбор IQsha</b><span>Записала экран в разделе для 5–6 лет и описала по тем же шести признакам</span></td><td class="c-date">2 декабря</td><td class="c-mat"><span class="dash">—</span></td><td><span class="pill ok">Готово</span></td></tr>
+<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Отзывы родителей</b><span>По 4 конкурентам: что нравится, на что жалуются, чего не хватает</span></td><td class="c-date">2 декабря</td><td class="c-mat"><a class="open" href="https://drive.google.com/file/d/1HVSG1sOiOJoksvUGBD-K_rkLf0H9oI_m/view?usp=sharing" target="_blank" rel="noopener">Презентация ↗</a></td><td><span class="pill ok">Готово</span></td></tr>
+<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Итог по конкурентам</b><span>Выводы по конкурентам: плюсы и минусы, методики, отзывы и что из их опыта стоит взять.</span></td><td class="c-date">2 декабря</td><td class="c-mat"><a class="open" href="https://drive.google.com/file/d/1HVSG1sOiOJoksvUGBD-K_rkLf0H9oI_m/view?usp=sharing" target="_blank" rel="noopener">Презентация ↗</a></td><td><span class="pill ok">Готово</span></td></tr>
+<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Способы обучения и нормативные требования</b><span>Звуковой метод как основа; приёмы Эльконина, Монтессори, Чаплыгина, Зайцева, диалогическое чтение, HighScope. Нормативы: ФГОС ДО, ФОП ДО, СанПиН 1.2.3685-21, 273-ФЗ, 152-ФЗ, 436-ФЗ</span></td><td class="c-date">3 декабря</td><td class="c-mat"><a class="open" href="https://drive.google.com/file/d/1e5QFTxAdgUypBMx1eLZf9P0zMADOWzIC/view?usp=sharing" target="_blank" rel="noopener">Презентация ↗</a></td><td><span class="pill ok">Готово</span></td></tr>
+<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Концепция и методология «Смекалят»</b><span>Методология подтверждена. Звуковой метод, 5 ступеней, 3 входа (А, Б, В), урок 8 минут, миссия дня, свободные дни, механики (роль героя, карта слов, монеты, книжка), первая история «Лесная почта» на 16 глав, родитель и удержание.</span></td><td class="c-date">4 декабря</td><td class="c-mat"><a class="open" href="https://drive.google.com/file/d/1e5QFTxAdgUypBMx1eLZf9P0zMADOWzIC/view?usp=sharing" target="_blank" rel="noopener">Презентация ↗</a></td><td><span class="pill ok">Готово</span></td></tr>
+<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Визуализация в Miro</b><span>Траектория ребёнка по ступеням и механики удержания.</span></td><td class="c-date">4 декабря</td><td class="c-mat"><a class="open" href="https://miro.com/app/board/uXjVEGlMhR8=/?share_link_id=694908345651" target="_blank" rel="noopener">Miro ↗</a></td><td><span class="pill ok">Готово</span></td></tr>
+<tr class="r-ok"><td class="c-mk"><span class="mk ok">✓</span></td><td><b>Прототип урока</b><span>Небольшой прототип: как примерно будет выглядеть урок по методологии.</span></td><td class="c-date">4 декабря</td><td class="c-mat"><a class="open" href="https://astonishing-clafoutis-c6deb6.netlify.app/" target="_blank" rel="noopener">Прототип ↗</a></td><td><span class="pill ok">Готово</span></td></tr>
       </tbody>
     </table>
   </div>
@@ -305,25 +292,25 @@ button.stat.on{border-color:var(--c);box-shadow:0 0 0 3px var(--c) inset,0 8px 2
     <h2 class="sec" style="margin-top:8px">Среда, 2 декабря · выполнено</h2>
     <ul class="list">
       <li><span class="mk ok">✓</span><div class="tx"><b>Разбор IQsha</b><span>Записываю экран в разделе для 5–6 лет и описываю по шести признакам</span></div><span class="pill ok">Готово</span></li>
-      <li><span class="mk ok">✓</span><div class="tx"><b>Отзывы родителей</b><span>Собираю отзывы о 4 сервисах: что нравится, на что жалуются</span></div><span class="pill ok">Готово</span></li>
-      <li><span class="mk ok">✓</span><div class="tx"><b>Итог по конкурентам</b><span>Свожу выводы по конкурентам и пишу, на что обратить внимание</span></div><span class="pill ok">Готово</span></li>
+      <li><span class="mk ok">✓</span><div class="tx"><b>Отзывы родителей</b><span>Собираю отзывы о 4 сервисах: что нравится, на что жалуются</span></div><a class="open" href="https://drive.google.com/file/d/1HVSG1sOiOJoksvUGBD-K_rkLf0H9oI_m/view?usp=sharing" target="_blank" rel="noopener">Презентация ↗</a><span class="pill ok">Готово</span></li>
+      <li><span class="mk ok">✓</span><div class="tx"><b>Итог по конкурентам</b><span>Свожу выводы по конкурентам и пишу, на что обратить внимание</span></div><a class="open" href="https://drive.google.com/file/d/1HVSG1sOiOJoksvUGBD-K_rkLf0H9oI_m/view?usp=sharing" target="_blank" rel="noopener">Презентация ↗</a><span class="pill ok">Готово</span></li>
     </ul>
     <div class="res"><small>Результат</small><p>Итог по конкурентам в <a href="https://drive.google.com/file/d/1HVSG1sOiOJoksvUGBD-K_rkLf0H9oI_m/view?usp=sharing" target="_blank" rel="noopener">презентации</a>: плюсы и минусы со скриншотами, методики, отзывы родителей (что нравится, на что жалуются, чего не хватает) и на что обратить внимание</p></div>
   </div>
   <div class="day" id="d-thu">
     <h2 class="sec" style="margin-top:8px">Четверг, 3 декабря · выполнено</h2>
     <ul class="list">
-      <li><span class="mk ok">✓</span><div class="tx"><b>Способы обучения чтению</b><span>Основа: звуковой метод. От Эльконина, Монтессори, Чаплыгина, Зайцева, диалогического чтения и HighScope берём отдельные приёмы, каждый на своём этапе</span></div><span class="pill ok">Готово</span></li>
-      <li><span class="mk ok">✓</span><div class="tx"><b>Нормативные требования</b><span>ФГОС ДО, ФОП ДО, СанПиН 1.2.3685-21 (5–7 минут экрана подряд), лицензия по 273-ФЗ, 152-ФЗ и 436-ФЗ</span></div><span class="pill ok">Готово</span></li>
+      <li><span class="mk ok">✓</span><div class="tx"><b>Способы обучения чтению</b><span>Основа: звуковой метод. От Эльконина, Монтессори, Чаплыгина, Зайцева, диалогического чтения и HighScope берём отдельные приёмы, каждый на своём этапе</span></div><a class="open" href="https://drive.google.com/file/d/1e5QFTxAdgUypBMx1eLZf9P0zMADOWzIC/view?usp=sharing" target="_blank" rel="noopener">Презентация ↗</a><span class="pill ok">Готово</span></li>
+      <li><span class="mk ok">✓</span><div class="tx"><b>Нормативные требования</b><span>ФГОС ДО, ФОП ДО, СанПиН 1.2.3685-21 (5–7 минут экрана подряд), лицензия по 273-ФЗ, 152-ФЗ и 436-ФЗ</span></div><a class="open" href="https://drive.google.com/file/d/1e5QFTxAdgUypBMx1eLZf9P0zMADOWzIC/view?usp=sharing" target="_blank" rel="noopener">Презентация ↗</a><span class="pill ok">Готово</span></li>
     </ul>
   </div>
   <div class="day on" id="d-fri">
     <h2 class="sec" style="margin-top:8px">Пятница, 4 декабря · выполнено</h2>
     <ul class="list">
       <li><span class="mk ok">✓</span><div class="tx"><b>Что ребёнок должен уметь к школе</b><span>По ФОП ДО: в 5–6 лет звуковой состав слова и ударение, в 6–7 лет буквы, чтение слогов, слов и фраз из 2–3 слов. Это ступени 1–3</span></div><span class="pill ok">Готово</span></li>
-      <li><span class="mk ok">✓</span><div class="tx"><b>Концепция и методология</b><span>Презентация на 29 слайдов, методология подтверждена</span></div><span class="pill ok">Готово</span></li>
-      <li><span class="mk ok">✓</span><div class="tx"><b>Траектория и удержание в Miro</b><span>Путь ребёнка по ступеням и что возвращает его каждый урок, неделю и сезон</span></div><span class="pill ok">Готово</span></li>
-      <li><span class="mk ok">✓</span><div class="tx"><b>Прототип урока</b><span>Как примерно будет выглядеть урок по методологии</span></div><span class="pill ok">Готово</span></li>
+      <li><span class="mk ok">✓</span><div class="tx"><b>Концепция и методология</b><span>Презентация на 29 слайдов, методология подтверждена</span></div><a class="open" href="https://drive.google.com/file/d/1e5QFTxAdgUypBMx1eLZf9P0zMADOWzIC/view?usp=sharing" target="_blank" rel="noopener">Презентация ↗</a><span class="pill ok">Готово</span></li>
+      <li><span class="mk ok">✓</span><div class="tx"><b>Траектория и удержание в Miro</b><span>Путь ребёнка по ступеням и что возвращает его каждый урок, неделю и сезон</span></div><a class="open" href="https://miro.com/app/board/uXjVEGlMhR8=/?share_link_id=694908345651" target="_blank" rel="noopener">Miro ↗</a><span class="pill ok">Готово</span></li>
+      <li><span class="mk ok">✓</span><div class="tx"><b>Прототип урока</b><span>Как примерно будет выглядеть урок по методологии</span></div><a class="open" href="https://astonishing-clafoutis-c6deb6.netlify.app/" target="_blank" rel="noopener">Прототип ↗</a><span class="pill ok">Готово</span></li>
     </ul>
     <div class="res"><small>Результат</small><p><a href="https://drive.google.com/file/d/1e5QFTxAdgUypBMx1eLZf9P0zMADOWzIC/view?usp=sharing" target="_blank" rel="noopener">Презентация методологии</a>, <a href="https://miro.com/app/board/uXjVEGlMhR8=/?share_link_id=694908345651" target="_blank" rel="noopener">траектория в Miro</a> и <a href="https://astonishing-clafoutis-c6deb6.netlify.app/" target="_blank" rel="noopener">прототип урока</a>. Методология подтверждена, дальше составляю учебный план</p></div>
   </div>
